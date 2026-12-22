@@ -2,6 +2,7 @@
 // GitHub Actions가 이 _site 폴더를 GitHub Pages로 올려요.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, cpSync, readdirSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadConfig, ROOT } from './config.mjs';
 
@@ -41,22 +42,6 @@ const PAGES = {
   'card.html': { title: `${O.name}${O.ceo ? ` · ${O.ceo} 대표` : ''}`, desc: `오늘의 ${cfg.area} 신고가와 부동산 뉴스가 매일 새로 담기는 명함이에요. 눌러서 뒤집어 보세요.`, og: 'og-card.png' },
 };
 if (cfg.shop) PAGES['shop.html'] = { title: `${cfg.area} 상가 실거래가`, desc: `${O.name}에서 알려 드리는 ${names} 상가·사무실·건물 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };
-for (const [file, p] of Object.entries(PAGES)) {
-  const url = site + (file === 'index.html' ? '' : file);
-  const meta = [
-    `<meta name="description" content="${attr(p.desc)}">`,
-    `<meta property="og:type" content="website">`,
-    site && `<meta property="og:url" content="${attr(url)}">`,
-    `<meta property="og:site_name" content="${attr(O.name)}">`,
-    `<meta property="og:title" content="${attr(p.title)}">`,
-    `<meta property="og:description" content="${attr(p.desc)}">`,
-    `<meta property="og:image" content="${attr(site + p.og)}">`,
-    `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
-    `<meta name="twitter:card" content="summary_large_image">`,
-  ].filter(Boolean).join('\n');
-  let html = inject(read(file)).replace('<!--META-->', meta).replace(/<title>[^<]*<\/title>/, `<title>${attr(p.title)}</title>`);
-  writeFileSync(new URL(file, OUT), html);
-}
 
 // 그림·자료 복사
 for (const f of readdirSync(ROOT)) if (/\.(png|jpe?g|webp|gif|svg|ico)$/i.test(f)) copy(f);
@@ -80,5 +65,34 @@ for (const [type, file] of [['market', 'og.png'], ['news', 'og-news.png'], ['car
     console.log(`${file} 만들었어요`);
   } catch (e) { console.log(`::warning::${file} 을 만들지 못했어요 (${e.message})`); }
   unlinkSync(tmp);
+}
+
+// 카톡은 그림을 주소로 기억해서, 주소가 같으면 예전 그림을 계속 보여 줘요.
+// 그래서 그림 내용으로 만든 이름의 사본을 두고, 페이지는 그 주소를 알려 줘요 (그림이 바뀌면 주소도 바뀌어요).
+const ogNames = {};
+const ogUrl = file => ogNames[file] ??= (() => {
+  const src = new URL(file, OUT);
+  if (!existsSync(src)) return file;
+  const name = file.replace(/\.png$/, `-${createHash('sha256').update(readFileSync(src)).digest('hex').slice(0, 10)}.png`);
+  cpSync(src, new URL(name, OUT));
+  return name;
+})();
+
+// 페이지 만들기 (그림 주소가 필요해서 그림 다음에 해요)
+for (const [file, p] of Object.entries(PAGES)) {
+  const url = site + (file === 'index.html' ? '' : file);
+  const meta = [
+    `<meta name="description" content="${attr(p.desc)}">`,
+    `<meta property="og:type" content="website">`,
+    site && `<meta property="og:url" content="${attr(url)}">`,
+    `<meta property="og:site_name" content="${attr(O.name)}">`,
+    `<meta property="og:title" content="${attr(p.title)}">`,
+    `<meta property="og:description" content="${attr(p.desc)}">`,
+    `<meta property="og:image" content="${attr(site + ogUrl(p.og))}">`,
+    `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ].filter(Boolean).join('\n');
+  let html = inject(read(file)).replace('<!--META-->', meta).replace(/<title>[^<]*<\/title>/, `<title>${attr(p.title)}</title>`);
+  writeFileSync(new URL(file, OUT), html);
 }
 console.log('완성:', site || '(주소는 GitHub에서 정해져요)');
