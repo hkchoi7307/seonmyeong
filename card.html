@@ -9,9 +9,6 @@
 <link rel="icon" href="data:,">
 <script src="assets/theme.js"></script>
 <script>window.CFG=/*CFG*/null</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--bg:var(--cbg);--up:#d81b47;--upd:#ff7d9b;--cream:color-mix(in srgb,var(--gold) 12%,#fff)}
@@ -20,7 +17,6 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   background-image:radial-gradient(120% 60% at 50% -10%,light-dark(var(--paper2),var(--wine)) 0,transparent 70%);min-height:100dvh}
 .wrap{max-width:440px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-.serif{font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif}
 a{color:inherit}
 
 /* 오늘의 시세 띠 */
@@ -54,17 +50,17 @@ a{color:inherit}
 .logo{width:96px;height:auto;margin:30px auto 8px;display:block}
 .pf:not([hidden])+.logo{width:150px;margin:2px auto -10px}
 .pf[hidden],.logo[hidden],.kind:empty{display:none}
-.front h1{font-size:30px;font-weight:900;letter-spacing:-.01em;margin:6px 0 2px;line-height:1.2}
-.front h1.split{font-size:46px;line-height:1.15;margin-bottom:8px}
-.front h1 small{display:block;font-size:19px;font-weight:700;letter-spacing:.14em;margin:4px -.14em 0 0}
-.front .kind{font-size:13px;letter-spacing:.32em;color:var(--deep);margin-right:-.32em}
+.front h1{font-size:30px;font-weight:800;letter-spacing:-.01em;margin:6px 0 2px;line-height:1.2}
+.front h1.split{font-size:45px;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+.front h1 small{display:block;font-size:18px;font-weight:600;letter-spacing:.14em;margin:4px -.14em 0 0}
+.front .kind{font-size:12px;letter-spacing:.26em;color:var(--deep);margin-right:-.26em}
 .orn{display:flex;align-items:center;gap:10px;width:62%;margin:18px auto 16px;color:var(--pink)}
 .orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
 .orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
 .who{font-size:15px;color:var(--deep)}
 .who b{display:block;font-size:26px;font-weight:700;color:var(--wine);letter-spacing:.12em;margin-top:2px}
 .tels{margin-top:14px;display:flex;flex-direction:column;gap:2px}
-.tels small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12px;font-weight:700;color:var(--deep);margin-right:8px;letter-spacing:.04em;vertical-align:3px}
+.tels small{font-size:12px;font-weight:700;color:var(--deep);margin-right:8px;letter-spacing:.04em;vertical-align:3px}
 .tel{font-size:22px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--wine)}
 .addr{font-size:13px;color:color-mix(in srgb,var(--deep) 85%,var(--paper));margin-top:6px;line-height:1.5;word-break:keep-all}
 .turn{margin-top:auto;display:inline-flex;align-items:center;gap:6px;background:var(--wine);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;position:relative;z-index:1}
@@ -157,16 +153,16 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
       <span class="badge" id="fBadge">▲ 오늘의 신고가</span>
       <img class="pf" id="photo" alt="대표 사진" hidden>
       <img class="logo" id="logo" alt="로고" hidden>
-      <h1 class="serif" id="fName"></h1>
-      <div class="kind serif" id="fKind"></div>
+      <h1 id="fName"></h1>
+      <div class="kind" id="fKind"></div>
       <div class="orn"><i></i></div>
-      <div class="who serif"><span id="fPos"></span><b id="fCeo"></b></div>
-      <div class="tels"><a class="tel serif" id="fMob" href="#"><small>휴대폰</small>&nbsp;</a><a class="tel serif" id="fTel" href="#"><small>사무실</small>&nbsp;</a></div>
+      <div class="who"><span id="fPos"></span><b id="fCeo"></b></div>
+      <div class="tels"><a class="tel" id="fMob" href="#"><small>휴대폰</small>&nbsp;</a><a class="tel" id="fTel" href="#"><small>사무실</small>&nbsp;</a></div>
       <div class="addr" id="fAddr"></div>
       <span class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>눌러서 오늘의 시세 보기</span>
     </section>
     <section class="face back" aria-label="명함 뒷면">
-      <div class="bh"><h2 class="serif" id="bTitle">오늘의 시세</h2><small id="bDate"></small></div>
+      <div class="bh"><h2 id="bTitle">오늘의 시세</h2><small id="bDate"></small></div>
       <div class="sec">최근 신고가</div>
       <div id="deals"><div class="empty">불러오는 중…</div></div>
       <div class="sec">오늘의 부동산 뉴스</div>
