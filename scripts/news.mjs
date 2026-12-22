@@ -21,11 +21,16 @@ const QUERIES = cfg.news.queries.length ? cfg.news.queries : (() => {
   AREAS.forEach(ws => ws.slice(0, 3).forEach(w => { q.add(`${w} 아파트`); q.add(`${w} 재건축`); }));
   cfg.regions.forEach(r => q.add(`${short(r.name)} 부동산`));
   GENERAL.forEach(w => q.add(`${w} 아파트`));
-  cfg.news.extra.forEach(w => q.add(w));
-  return [...q].slice(0, 24);
+  // 직접 적은 단지·역 이름은 개수 제한에 잘리지 않게 뒤에 따로 붙여요
+  return [...new Set([...[...q].slice(0, 24), ...cfg.news.extra])];
 })();
 console.log('검색어:', QUERIES.join(', '));
 console.log('지역 낱말:', AREAS.map((w, i) => `${cfg.groups[i].name}=[${w.join(',')}]`).join(' '));
+
+// 직접 적은 단지·역 이름이 제목에 있으면 지역 이름이 없어도 기사를 남겨요.
+// 긴 이름(6자 이상)은 띄어쓰기가 달라도 같은 이름으로 봐요. 짧은 이름은 '한강 현대건설' 같은 다른 말과 섞여서 그대로만 찾아요.
+const flat = t => t.replace(/\s+/g, '');
+const hasExtra = t => cfg.news.extra.some(w => t.includes(w) || (flat(w).length >= 6 && flat(t).includes(flat(w))));
 
 const RE_WORDS = /아파트|부동산|재건축|재개발|리모델링|분양|청약|전세|월세|매매|집값|시세|신고가|실거래|입주|정비|조합|토지거래|단지|주택|래미안|자이|힐스테이트|아크로|푸르지오|디에이치|르엘|써밋|e편한|더샵|롯데캐슬|아이파크|데시앙|오티에르/;
 const NOISE = /소방|화재|음식물|쓰레기|세미나|봉사|기부|축제|부고|인사\]/;
@@ -70,7 +75,7 @@ let old = [];
 if (existsSync(OUT)) { try { old = JSON.parse(readFileSync(OUT, 'utf8')).items || []; } catch {} }
 // 지역 설정이 바뀌었으면 예전 기사의 지역 표시를 다시 계산해요
 const areasOf = t => AREAS.map((ws, i) => ws.some(w => t.includes(w)) ? i : -1).filter(i => i >= 0);
-const keep = t => { const a = areasOf(t); return (a.length || GENERAL.some(g => t.includes(g))) && RE_WORDS.test(t) && !NOISE.test(t) ? a : null; };
+const keep = t => { const a = areasOf(t); return (a.length || GENERAL.some(g => t.includes(g)) || hasExtra(t)) && RE_WORDS.test(t) && !NOISE.test(t) ? a : null; };
 old = old.map(x => ({ ...x, a: keep(x.t) })).filter(x => x.a);
 
 const found = [];
@@ -99,6 +104,10 @@ for (const x of [...found, ...old].sort((a, b) => b.p.localeCompare(a.p))) {
   if (seenU.has(x.u) || seenT.has(nt) || items.some(k => sameStory(k, x))) continue;
   seenU.add(x.u); seenT.add(nt); items.push(x);
 }
-const outItems = items.slice(0, KEEP_MAX);
+// 직접 적은 단지·역 기사는 드물어서, 최신 기사에 밀려 사라지지 않게 절반까지 먼저 자리를 줘요
+const first = new Set(items.filter(x => hasExtra(x.t)).slice(0, KEEP_MAX / 2));
+for (const x of items) { if (first.size >= KEEP_MAX) break; first.add(x); }
+const outItems = items.filter(x => first.has(x));
+console.log(`직접 적은 단지·역 기사 ${outItems.filter(x => hasExtra(x.t)).length}건`);
 writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), groups: cfg.groups.map(g => g.name), items: outItems }));
 console.log(`뉴스 ${outItems.length}건 저장 (이번에 찾은 관련 기사 ${found.length}건)`);
