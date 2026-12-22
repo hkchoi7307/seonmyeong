@@ -107,6 +107,34 @@ a{color:inherit}
 .lk b{display:block;font-size:15px}
 .lk small{font-size:12.5px;color:var(--mute)}
 .lk .go{margin-left:auto;color:var(--mute)}
+button.lk{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.lk[hidden]{display:none}
+
+/* 매물 접수 창 */
+.sell{width:100%;max-width:440px;max-height:min(90dvh,820px);margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);overflow:hidden}
+.sell[open]{display:flex;flex-direction:column}
+.sell::backdrop{background:rgba(0,0,0,.55)}
+.sell header{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 8px 20px}
+.sell h2{font-size:20px;margin:0}
+.sell .x{width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.sell form{overflow-y:auto;overscroll-behavior:contain;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
+.sell fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.sell legend,.sell .f>span{display:block;padding:0;margin-bottom:6px;font-size:14px;font-weight:700}
+.sell .f{display:block;margin-bottom:16px}
+.sell .f small{font-weight:500;color:var(--mute)}
+.sell .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sell .two>*{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:600}
+.chips input:checked+span{background:var(--pink);border-color:var(--pink);color:var(--on)}
+.chips input:focus-visible+span{outline:2px solid var(--pink2);outline-offset:2px}
+.sell .f input,.sell textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.sell textarea{display:block;min-height:84px;resize:vertical}
+.sell ::placeholder{color:var(--mute);opacity:1}
+.sell .send{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--wine);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.sell .tip{font-size:13px;color:var(--mute);margin:10px 0 0;word-break:keep-all}
 footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-height:1.6;word-break:keep-all}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--wine2);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -158,6 +186,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
 </div>
 
 <div class="links">
+  <button class="lk" id="lSell" type="button" hidden><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M12 11v6M9 14h6"/></svg></span><span><b>매물접수하기</b><small>파실 집·세놓을 집을 문자로 알려 주세요</small></span><span class="go">›</span></button>
   <a class="lk" href="./"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><span><b id="lMarketT">아파트 실거래가</b><small id="lMarket">매일 새벽 국토부 자료로 갱신</small></span><span class="go">›</span></a>
   <a class="lk dark" href="news.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><span><b id="lNewsT">부동산 뉴스</b><small id="lNews">우리 동네 소식</small></span><span class="go">›</span></a>
 </div>
@@ -165,6 +194,24 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
 <footer id="foot"></footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
+
+<dialog class="sell" id="sell" aria-labelledby="sellT">
+  <header><h2 id="sellT">매물접수하기</h2><button class="x" id="sellX" type="button" aria-label="닫기">×</button></header>
+  <form id="sellF">
+    <fieldset><legend>어떤 거래를 원하세요?</legend><div class="chips"><label><input type="radio" name="deal" value="매매" checked><span>매매</span></label><label><input type="radio" name="deal" value="전세"><span>전세</span></label><label><input type="radio" name="deal" value="월세"><span>월세</span></label></div></fieldset>
+    <fieldset><legend>어떤 매물인가요?</legend><div class="chips"><label><input type="radio" name="kind" value="아파트" checked><span>아파트</span></label><label><input type="radio" name="kind" value="빌라·주택"><span>빌라·주택</span></label><label><input type="radio" name="kind" value="오피스텔"><span>오피스텔</span></label><label><input type="radio" name="kind" value="원룸"><span>원룸</span></label><label><input type="radio" name="kind" value="상가"><span>상가</span></label><label><input type="radio" name="kind" value="사무실"><span>사무실</span></label><label><input type="radio" name="kind" value="건물·토지"><span>건물·토지</span></label></div></fieldset>
+    <label class="f"><span>매물 주소</span><input name="place" required maxlength="100" autocomplete="off" placeholder="예: 자양동 ○○아파트 102동 7층"></label>
+    <label class="f"><span><span id="sellP">희망 매매가</span> <small>(선택)</small></span><input name="price" maxlength="50" autocomplete="off" placeholder="예: 9억 5천"></label>
+    <div class="two">
+      <label class="f"><span>면적 <small>(선택)</small></span><input name="size" maxlength="30" autocomplete="off" placeholder="예: 32평"></label>
+      <label class="f"><span>입주 가능일 <small>(선택)</small></span><input name="move" maxlength="30" autocomplete="off" placeholder="예: 협의 가능"></label>
+    </div>
+    <label class="f"><span>참고할 내용 <small>(선택)</small></span><textarea name="memo" rows="2" maxlength="300" placeholder="예: 남향, 작년에 수리했어요"></textarea></label>
+    <label class="f"><span>성함 <small>(선택)</small></span><input name="who" maxlength="30" autocomplete="name"></label>
+    <button class="send" type="submit">문자 앱에서 확인하고 보내기</button>
+    <p class="tip">작성한 내용이 문자 앱으로 옮겨져요. 문자를 전송해야 접수가 끝나며, 이 페이지에는 내용이 저장되지 않아요.</p>
+  </form>
+</dialog>
 
 <script>
 T.boot(CFG=>{
@@ -195,6 +242,24 @@ if(!OFFICE.photo&&!OFFICE.logo)document.querySelector('.front').style.minHeight=
 if(OFFICE.photo){$('photo').src=OFFICE.photo;$('photo').alt=(OFFICE.ceo||OFFICE.name)+' 사진';$('photo').hidden=false}
 $('aMap').href='https://map.naver.com/p/search/'+encodeURIComponent(OFFICE.mapQuery);
 $('foot').innerHTML=[[OFFICE.name,OFFICE.ceo&&'대표 '+OFFICE.ceo,OFFICE.regNo&&'등록번호 '+OFFICE.regNo].filter(Boolean).map(esc).join(' · '),esc(OFFICE.address),'실거래가: 국토교통부 공개 자료 · 뉴스: 구글 뉴스'].filter(Boolean).join('<br>');
+
+// 매물 접수: 적은 내용을 문자 앱으로 넘겨요 (서버에 저장하지 않아요)
+if(mob){
+  const box=$('sell'),form=$('sellF');
+  const PRICE={매매:['희망 매매가','예: 9억 5천'],전세:['희망 전세금','예: 5억'],월세:['희망 보증금·월세','예: 보증금 3천에 월 120']};
+  $('lSell').hidden=false;
+  $('lSell').onclick=()=>box.showModal();
+  $('sellX').onclick=()=>box.close();
+  box.onclick=e=>{if(e.target===box)box.close()};
+  form.deal.forEach(r=>r.onchange=()=>{[$('sellP').textContent,form.price.placeholder]=PRICE[form.deal.value]});
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const v=n=>form[n].value.trim();
+    if(!v('place')){form.place.value='';form.reportValidity();return}
+    const body=['[매물접수]',...[['거래',v('deal')],['종류',v('kind')],['주소',v('place')],[PRICE[v('deal')][0],v('price')],['면적',v('size')],['입주 가능일',v('move')],['참고',v('memo')],['성함',v('who')]].filter(x=>x[1]).map(x=>x.join(': '))].join('\n');
+    location.href=`sms:${mob}?&body=${encodeURIComponent(body)}`;
+  };
+}
 
 // 뒤집기
 const flip=$('flip');
