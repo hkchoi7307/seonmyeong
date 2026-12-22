@@ -1,21 +1,27 @@
 {
   "office": {
-    "name": "",
-    "ceo": "",
+    "name": "선명부동산공인중개사사무소",
+    "ceo": "최혜강",
     "position": "대표 공인중개사",
-    "phone": "",
-    "mobile": "",
-    "regNo": "",
-    "bizNo": "",
-    "address": "",
-    "kakao": "",
-    "slogan": "",
+    "phone": "02-467-2453",
+    "mobile": "010-7111-9791",
+    "regNo": "11215-2015-00145",
+    "bizNo": "110-49-25379",
+    "address": "서울특별시 광진구 뚝섬로24길 45, 1층",
+    "kakao": "http://pf.kakao.com/_RbxhwX",
+    "slogan": "INSIGHT INTO REAL ESTATE",
     "callMobile": true,
-    "logo": "",
-    "photo": ""
+    "logo": "금빛 고층빌딩과 도시 로고.png",
+    "photo": "금빛 목걸이의 차분한 스튜디오 초상.png"
   },
-  "area": "",
+  "area": "광진구",
   "color": "#1f5fd1",
-  "regions": [],
-  "groups": []
+  "regions": [
+    {
+      "code": "11215",
+      "name": "서울 광진구"
+    }
+  ],
+  "groups": [],
+  "shop": true
 }
