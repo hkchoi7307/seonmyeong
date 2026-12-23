@@ -23,7 +23,7 @@ body{font-family:Pretendard,sans-serif;position:relative}
 /* 막대 그림 (로고가 없을 때) */
 .bars{position:absolute;right:80px;bottom:70px;display:flex;align-items:flex-end;gap:16px;opacity:.9}
 .bars i{display:block;width:42px;border-radius:8px 8px 2px 2px}
-/* 명함: 왼쪽 큰 사진, 오른쪽 상호·이름·전화. 카톡에서는 아주 작게 보여서 글씨를 크게 써요 */
+/* 명함: 왼쪽 큰 사진, 오른쪽 상호·이름·전화. 카톡에서는 아주 작게 보여서 글씨를 크게 쓰고, 위아래가 15px쯤 잘려서(2:1) 여백을 넉넉히 둬요 */
 .mc{color:#fbf5e6;background:linear-gradient(140deg,color-mix(in srgb,var(--pink) 58%,#000),color-mix(in srgb,var(--pink) 34%,#000) 75%)}
 .mc .arc{position:absolute;border-radius:50%;width:900px;height:900px;top:-135px;overflow:hidden}
 .mc .a1{left:-360px;background:linear-gradient(170deg,#f0d798,#b98d3c)}
@@ -32,14 +32,14 @@ body{font-family:Pretendard,sans-serif;position:relative}
 .mc .a3 img{position:absolute;left:252px;top:108px;width:790px;height:790px;object-fit:cover}
 .mc .t{position:absolute;left:590px;right:50px;top:0;height:630px;white-space:nowrap}
 .mc.nophoto .t{left:110px}
-.mc .br{position:absolute;top:44px;left:0;height:120px;display:flex;align-items:center;gap:20px}
-.mc .lg{width:172px;height:110px;object-fit:contain;object-view-box:inset(18.5% 14.2% 15.9% 17.4%)} /* 로고 그림의 빈 여백 잘라내기 */
-.mc .on{font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;opacity:1}
-.mc .on small{display:block;font-size:34px;font-weight:600;letter-spacing:.1em;margin-top:6px;color:#eadfc4}
-.mc .ps{position:absolute;top:192px;font-size:38px;font-weight:700;color:#e3c47c}
-.mc .ce{position:absolute;top:228px;left:-7px;font-size:178px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.mc .ph{position:absolute;top:442px;height:84px;line-height:84px;padding:0 30px;border-radius:20px;font-size:60px;font-weight:800;color:#10211f;background:linear-gradient(100deg,#e9cf8e,#c69a45 55%,#e3c47c)}
-.mc .ar{position:absolute;top:541px;font-size:36px;font-weight:600;letter-spacing:-.02em;color:#eadfc4}
+.mc .br{position:absolute;top:86px;left:0;height:100px;display:flex;align-items:center;gap:20px}
+.mc .lg{width:150px;height:96px;object-fit:contain;object-view-box:inset(18.5% 14.2% 15.9% 17.4%)} /* 로고 그림의 빈 여백 잘라내기 */
+.mc .on{font-size:62px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;opacity:1}
+.mc .on small{display:block;font-size:30px;font-weight:600;letter-spacing:.09em;margin-top:5px;color:#eadfc4}
+.mc .ps{position:absolute;top:216px;font-size:35px;font-weight:700;color:#e3c47c}
+.mc .ce{position:absolute;top:249px;left:-6px;font-size:150px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.mc .ph{position:absolute;top:427px;height:74px;line-height:74px;padding:0 26px;border-radius:18px;font-size:53px;font-weight:800;color:#10211f;background:linear-gradient(100deg,#e9cf8e,#c69a45 55%,#e3c47c)}
+.mc .ar{position:absolute;top:517px;font-size:34px;font-weight:600;letter-spacing:-.02em;color:#eadfc4}
 </style>
 </head>
 <body>
