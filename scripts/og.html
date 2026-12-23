@@ -23,29 +23,23 @@ body{font-family:Pretendard,sans-serif;position:relative}
 /* 막대 그림 (로고가 없을 때) */
 .bars{position:absolute;right:80px;bottom:70px;display:flex;align-items:flex-end;gap:16px;opacity:.9}
 .bars i{display:block;width:42px;border-radius:8px 8px 2px 2px}
-/* 명함 */
-.mc .l{top:96px;width:470px;right:auto}
-.mc .k{font-size:24px;letter-spacing:.3em;font-weight:700}
-.mc h1{font-size:64px;font-weight:800;line-height:1.16;margin-top:22px;letter-spacing:-.03em}
-.mc p{font-size:30px;line-height:1.55;margin-top:22px;opacity:.85;word-break:keep-all}
-.mc .btn{display:inline-flex;align-items:center;gap:8px;margin-top:34px;border-radius:999px;padding:16px 30px;font-size:26px;font-weight:700}
-.c1,.c2{position:absolute;border-radius:28px;width:390px;height:520px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.c2{left:770px;top:50px;transform:rotate(8deg);padding:52px 40px}
-.c2 h3{font-size:32px;font-weight:700;text-align:right}
-.c2 .row{height:64px;border-radius:14px;margin-top:22px;display:flex;align-items:center;justify-content:flex-end;padding:0 22px;font-size:26px;font-weight:700}
-.c2 .ln{height:12px;border-radius:6px;margin-top:22px;opacity:.35}
-.c1{left:560px;top:108px;transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px}
-.c1::before{content:"";position:absolute;inset:12px;border-radius:20px;border:1.5px solid}
-.c1 .live{position:absolute;top:26px;right:28px;border-radius:999px;padding:4px 16px;font-size:19px;font-weight:800;background:#fff;color:#d81b47;border:1.5px solid rgba(216,27,71,.3)}
-.c1 .pf{width:134px;height:134px;border-radius:50%;object-fit:cover;border:5px solid #fff}
-.c1 .lg{max-width:170px;max-height:120px;object-fit:contain}
-.c1 .pf+.lg{max-width:135px;max-height:90px;margin:2px 0 -8px}
-.c1 .nm{font-size:34px;font-weight:800;margin-top:18px;line-height:1.25;word-break:keep-all}
-.c1 .nm.split{font-size:48px;letter-spacing:-.03em;line-height:1.15;margin-top:10px}
-.c1 .nm small{display:block;font-size:20px;font-weight:600;letter-spacing:.14em;margin:4px -.14em 0 0}
-.c1 .ps{font-size:20px;margin-top:16px}
-.c1 .ce{font-size:36px;font-weight:700;letter-spacing:.14em;margin-top:2px}
-.c1 .ph{font-size:32px;font-weight:700;margin-top:12px;letter-spacing:.02em}
+/* 명함: 왼쪽 큰 사진, 오른쪽 상호·이름·전화. 카톡에서는 아주 작게 보여서 글씨를 크게 써요 */
+.mc{color:#fbf5e6;background:linear-gradient(140deg,color-mix(in srgb,var(--pink) 58%,#000),color-mix(in srgb,var(--pink) 34%,#000) 75%)}
+.mc .arc{position:absolute;border-radius:50%;width:900px;height:900px;top:-135px;overflow:hidden}
+.mc .a1{left:-360px;background:linear-gradient(170deg,#f0d798,#b98d3c)}
+.mc .a2{left:-372px;background:color-mix(in srgb,var(--pink) 47%,#000)}
+.mc .a3{left:-394px}
+.mc .a3 img{position:absolute;left:252px;top:108px;width:790px;height:790px;object-fit:cover}
+.mc .t{position:absolute;left:590px;right:50px;top:0;height:630px;white-space:nowrap}
+.mc.nophoto .t{left:110px}
+.mc .br{position:absolute;top:44px;left:0;height:120px;display:flex;align-items:center;gap:20px}
+.mc .lg{width:172px;height:110px;object-fit:contain;object-view-box:inset(18.5% 14.2% 15.9% 17.4%)} /* 로고 그림의 빈 여백 잘라내기 */
+.mc .on{font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;opacity:1}
+.mc .on small{display:block;font-size:34px;font-weight:600;letter-spacing:.1em;margin-top:6px;color:#eadfc4}
+.mc .ps{position:absolute;top:192px;font-size:38px;font-weight:700;color:#e3c47c}
+.mc .ce{position:absolute;top:228px;left:-7px;font-size:178px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.mc .ph{position:absolute;top:442px;height:84px;line-height:84px;padding:0 30px;border-radius:20px;font-size:60px;font-weight:800;color:#10211f;background:linear-gradient(100deg,#e9cf8e,#c69a45 55%,#e3c47c)}
+.mc .ar{position:absolute;top:541px;font-size:36px;font-weight:600;letter-spacing:-.02em;color:#eadfc4}
 </style>
 </head>
 <body>
@@ -73,23 +67,15 @@ T.boot(C=>{
     fit();document.fonts.ready.then(fit);
   }else{
     const m=O.name.match(/^(.+?)\s*(공인중개사\s*사무소)$/); // 명함처럼 상호를 두 줄로
-    b.className='mc';
-    b.style.background=`radial-gradient(70% 90% at 0% 0%,#fff 0,transparent 60%),linear-gradient(150deg,${v['--paper']},${v['--paper2']})`;
-    b.style.color=v['--wine'];
-    b.innerHTML=`<div class="l"><div class="k" style="color:${v['--deep']}">MOBILE CARD</div>
-      <h1>오늘의 시세가<br>담기는 명함</h1>
-      <p>매일 새로 바뀌는 ${e(C.area)}<br>신고가와 부동산 뉴스를 한 장에</p>
-      <div class="btn" style="background:${v['--wine']};color:#fff">눌러서 뒤집어 보기</div></div>
-      <div class="c2" style="background:linear-gradient(170deg,${v['--wine']},${v['--wine2']});color:${v['--gold']}"><h3>오늘의 ${e(C.area.split('·')[0])}</h3>
-        ${[1,2,3].map(()=>`<div class="row" style="background:rgba(255,255,255,.07)">▲ 신고가</div>`).join('')}
-        <div class="ln" style="background:${v['--gold']};width:80%"></div><div class="ln" style="background:${v['--gold']};width:55%"></div></div>
-      <div class="c1" style="background:linear-gradient(160deg,${v['--paper']},${v['--paper2']});color:${v['--wine']}"><style>.c1::before{border-color:${v['--pink']}88}</style>
-        <span class="live">▲ LIVE</span>
-        ${O.photo?`<img class="pf" src="${e(O.photo)}" alt="" style="box-shadow:0 0 0 2px ${v['--pink']}">`:''}${O.logo?`<img class="lg" src="${e(O.logo)}" alt="">`:''}
-        ${m?`<div class="nm split">${e(m[1])}<small>${e(m[2])}</small></div>`:`<div class="nm">${e(O.name)}</div>`}
-        ${O.ceo?`<div class="ps" style="color:${v['--deep']}">${e(O.position||'대표 공인중개사')}</div><div class="ce">${e(O.ceo)}</div>`:''}
-        ${(O.mobile||O.phone)?`<div class="ph">${e(O.mobile||O.phone)}</div>`:''}</div>`;
-    const nm=document.querySelector('.nm');let fs=34;while(!m&&nm.scrollHeight>90&&fs>22){fs-=2;nm.style.fontSize=fs+'px'}
+    b.className=O.photo?'mc':'mc nophoto';
+    b.innerHTML=`${O.photo?`<div class="arc a1"></div><div class="arc a2"></div><div class="arc a3"><img src="${e(O.photo)}" alt=""></div>`:''}
+      <div class="t"><div class="br">${O.logo?`<img class="lg" src="${e(O.logo)}" alt="">`:''}<div class="on">${m?`${e(m[1])}<small>${e(m[2])}</small>`:e(O.name)}</div></div>
+        ${O.ceo?`<div class="ps">${e(O.position||'대표 공인중개사')}</div><div class="ce">${e(O.ceo)}</div>`:''}
+        ${(O.mobile||O.phone)?`<div class="ph">${e(O.mobile||O.phone)}</div>`:''}
+        <div class="ar">${e(C.area)} 오늘의 시세</div></div>`;
+    // 상호나 이름이 길면 칸에 맞게 줄여요
+    const fit=()=>{const w=document.querySelector('.t').clientWidth;for(const q of ['.on','.ce','.ar']){const x=document.querySelector(q);if(!x)continue;let fs=parseFloat(getComputedStyle(x).fontSize);while(x.offsetLeft+x.scrollWidth>w&&fs>28){fs-=2;x.style.fontSize=fs+'px'}}};
+    document.fonts.ready.then(fit);
   }
   document.fonts.ready.then(()=>document.title='ready');
 });
