@@ -110,7 +110,7 @@ a{color:inherit}
 button.lk{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .lk[hidden]{display:none}
 
-/* 매물 접수 창 */
+/* 매물 접수·집 구해요 창 */
 .sell{width:100%;max-width:440px;max-height:min(90dvh,820px);margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);overflow:hidden}
 .sell[open]{display:flex;flex-direction:column}
 .sell::backdrop{background:rgba(0,0,0,.55)}
@@ -121,7 +121,7 @@ button.lk{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .sell fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
 .sell legend,.sell .f>span{display:block;padding:0;margin-bottom:6px;font-size:14px;font-weight:700}
 .sell .f{display:block;margin-bottom:16px}
-.sell .f small{font-weight:500;color:var(--mute)}
+.sell legend small,.sell .f small{font-weight:500;color:var(--mute)}
 .sell .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sell .two>*{min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -187,6 +187,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
 
 <div class="links">
   <button class="lk" id="lSell" type="button" hidden><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M12 11v6M9 14h6"/></svg></span><span><b>매물접수하기</b><small>파실 집·세놓을 집을 문자로 알려 주세요</small></span><span class="go">›</span></button>
+  <button class="lk" id="lBuy" type="button" hidden><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m7.5 11 3.5-3 3.5 3"/><path d="M8.8 10.2V14.5h4.4v-4.3"/></svg></span><span><b>집 구해요</b><small>원하는 지역과 예산을 문자로 알려 주세요</small></span><span class="go">›</span></button>
   <a class="lk" href="./"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><span><b id="lMarketT">아파트 실거래가</b><small id="lMarket">매일 새벽 국토부 자료로 갱신</small></span><span class="go">›</span></a>
   <a class="lk dark" href="news.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><span><b id="lNewsT">부동산 뉴스</b><small id="lNews">우리 동네 소식</small></span><span class="go">›</span></a>
 </div>
@@ -207,6 +208,25 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
       <label class="f"><span>입주 가능일 <small>(선택)</small></span><input name="move" maxlength="30" autocomplete="off" placeholder="예: 협의 가능"></label>
     </div>
     <label class="f"><span>참고할 내용 <small>(선택)</small></span><textarea name="memo" rows="2" maxlength="300" placeholder="예: 남향, 작년에 수리했어요"></textarea></label>
+    <label class="f"><span>성함 <small>(선택)</small></span><input name="who" maxlength="30" autocomplete="name"></label>
+    <button class="send" type="submit">문자 앱에서 확인하고 보내기</button>
+    <p class="tip">작성한 내용이 문자 앱으로 옮겨져요. 문자를 전송해야 접수가 끝나며, 이 페이지에는 내용이 저장되지 않아요.</p>
+  </form>
+</dialog>
+
+<dialog class="sell" id="buy" aria-labelledby="buyT">
+  <header><h2 id="buyT">집 구해요</h2><button class="x" id="buyX" type="button" aria-label="닫기">×</button></header>
+  <form id="buyF">
+    <fieldset><legend>어떤 거래를 원하세요?</legend><div class="chips"><label><input type="radio" name="deal" value="매매" checked><span>매매</span></label><label><input type="radio" name="deal" value="전세"><span>전세</span></label><label><input type="radio" name="deal" value="월세"><span>월세</span></label></div></fieldset>
+    <fieldset><legend>어떤 곳을 찾으세요?</legend><div class="chips"><label><input type="radio" name="kind" value="아파트" checked><span>아파트</span></label><label><input type="radio" name="kind" value="빌라·주택"><span>빌라·주택</span></label><label><input type="radio" name="kind" value="오피스텔"><span>오피스텔</span></label><label><input type="radio" name="kind" value="원룸"><span>원룸</span></label><label><input type="radio" name="kind" value="상가·사무실"><span>상가·사무실</span></label></div></fieldset>
+    <fieldset><legend>원하는 지역 <small>(여러 곳 선택 가능)</small></legend><div class="chips" id="buyG"></div></fieldset>
+    <label class="f"><span>동네·단지 이름 <small>(선택)</small></span><input name="place" maxlength="100" autocomplete="off" placeholder="예: 자양동, 건대입구역 근처"></label>
+    <label class="f"><span id="buyP">매매 예산</span><input name="price" required maxlength="50" autocomplete="off" placeholder="예: 9억까지"></label>
+    <div class="two">
+      <label class="f"><span>면적·방 수 <small>(선택)</small></span><input name="size" maxlength="30" autocomplete="off" placeholder="예: 25평, 방 3개"></label>
+      <label class="f"><span>입주 희망일 <small>(선택)</small></span><input name="move" maxlength="30" autocomplete="off" placeholder="예: 내년 3월"></label>
+    </div>
+    <label class="f"><span>참고할 내용 <small>(선택)</small></span><textarea name="memo" rows="2" maxlength="300" placeholder="예: 역에서 가깝고 주차되는 곳"></textarea></label>
     <label class="f"><span>성함 <small>(선택)</small></span><input name="who" maxlength="30" autocomplete="name"></label>
     <button class="send" type="submit">문자 앱에서 확인하고 보내기</button>
     <p class="tip">작성한 내용이 문자 앱으로 옮겨져요. 문자를 전송해야 접수가 끝나며, 이 페이지에는 내용이 저장되지 않아요.</p>
@@ -247,22 +267,35 @@ if(OFFICE.photo){$('photo').src=OFFICE.photo;$('photo').alt=(OFFICE.ceo||OFFICE.
 $('aMap').href='https://map.naver.com/p/search/'+encodeURIComponent(OFFICE.mapQuery);
 $('foot').innerHTML=[[OFFICE.name,OFFICE.ceo&&'대표 '+OFFICE.ceo,OFFICE.regNo&&'등록번호 '+OFFICE.regNo].filter(Boolean).map(esc).join(' · '),esc(OFFICE.address),'실거래가: 국토교통부 공개 자료 · 뉴스: 구글 뉴스'].filter(Boolean).join('<br>');
 
-// 매물 접수: 적은 내용을 문자 앱으로 넘겨요 (서버에 저장하지 않아요)
+// 매물 접수·집 구해요: 적은 내용을 문자 앱으로 넘겨요 (서버에 저장하지 않아요)
 if(mob){
-  const box=$('sell'),form=$('sellF');
-  const PRICE={매매:['희망 매매가','예: 9억 5천'],전세:['희망 전세금','예: 5억'],월세:['희망 보증금·월세','예: 보증금 3천에 월 120']};
-  $('lSell').hidden=false;
-  $('lSell').onclick=()=>box.showModal();
-  $('sellX').onclick=()=>box.close();
-  box.onclick=e=>{if(e.target===box)box.close()};
-  form.deal.forEach(r=>r.onchange=()=>{[$('sellP').textContent,form.price.placeholder]=PRICE[form.deal.value]});
-  form.onsubmit=e=>{
-    e.preventDefault();
+  const sheet=(id,open,price,title,rows,valid)=>{
+    const box=$(id),form=$(id+'F');
     const v=n=>form[n].value.trim();
-    if(!v('place')){form.place.value='';form.reportValidity();return}
-    const body=['[매물접수]',...[['거래',v('deal')],['종류',v('kind')],['주소',v('place')],[PRICE[v('deal')][0],v('price')],['면적',v('size')],['입주 가능일',v('move')],['참고',v('memo')],['성함',v('who')]].filter(x=>x[1]).map(x=>x.join(': '))].join('\n');
-    location.href=`sms:${mob}?&body=${encodeURIComponent(body)}`;
+    $(open).hidden=false;
+    $(open).onclick=()=>box.showModal();
+    $(id+'X').onclick=()=>box.close();
+    box.onclick=e=>{if(e.target===box)box.close()};
+    form.deal.forEach(r=>r.onchange=()=>{[$(id+'P').textContent,form.price.placeholder]=price[form.deal.value]});
+    form.onsubmit=e=>{
+      e.preventDefault();
+      // 빈칸만 적은 필수 항목은 비워서 다시 안내해요
+      const blank=[...form.querySelectorAll('input[required]')].find(i=>!i.value.trim());
+      if(blank){blank.value='';form.reportValidity();return}
+      if(valid&&!valid(form,v))return;
+      const body=[title,...rows(form,v,price[v('deal')][0]).filter(x=>x[1]).map(x=>x.join(': '))].join('\n');
+      location.href=`sms:${mob}?&body=${encodeURIComponent(body)}`;
+    };
   };
+  sheet('sell','lSell',{매매:['희망 매매가','예: 9억 5천'],전세:['희망 전세금','예: 5억'],월세:['희망 보증금·월세','예: 보증금 3천에 월 120']},'[매물접수]',
+    (f,v,p)=>[['거래',v('deal')],['종류',v('kind')],['주소',v('place')],[p,v('price')],['면적',v('size')],['입주 가능일',v('move')],['참고',v('memo')],['성함',v('who')]]);
+
+  $('buyG').innerHTML=[...REGN.filter((_,i)=>!CFG.newsOnly.includes(i)),'다른 지역'].map(g=>`<label><input type="checkbox" name="area" value="${esc(g)}"><span>${esc(g)}</span></label>`).join('');
+  const areas=f=>[...f.querySelectorAll('[name=area]:checked')].map(i=>i.value).join(', ');
+  $('buyF').addEventListener('input',e=>e.currentTarget.place.setCustomValidity(''));
+  sheet('buy','lBuy',{매매:['매매 예산','예: 9억까지'],전세:['전세 예산','예: 5억까지'],월세:['보증금·월세 예산','예: 보증금 3천에 월 120까지']},'[집 구해요]',
+    (f,v,p)=>[['거래',v('deal')],['종류',v('kind')],['지역',areas(f)],['동네·단지',v('place')],[p,v('price')],['면적·방 수',v('size')],['입주 희망일',v('move')],['참고',v('memo')],['성함',v('who')]],
+    (f,v)=>{if(areas(f)||v('place'))return true;f.place.setCustomValidity('원하는 지역을 고르거나 동네 이름을 적어 주세요');f.reportValidity();return false});
 }
 
 // 뒤집기
