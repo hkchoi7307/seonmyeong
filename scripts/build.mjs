@@ -40,7 +40,7 @@ const house = houseItems.length ? cfg.house.map(r => short(r.name)).join('·') :
 // 제목·메뉴에는 실제로 받은 종류만 적어요
 const has = k => houseItems.some(x => x[1] === k);
 const houseKinds = [has(0) && '빌라·연립', has(1) && (has(0) ? '단독' : '단독·다가구')].filter(Boolean).join('·');
-const client = { office: O, color: cfg.color, area: cfg.area, newsArea: cfg.newsArea, groups: cfg.groups.map(g => g.name), newsOnly: cfg.groups.map((g, i) => g.newsOnly ? i : -1).filter(i => i >= 0), title: cfg.title, site, shop: cfg.shop, house, houseKinds };
+const client = { office: O, color: cfg.color, area: cfg.area, newsArea: cfg.newsArea, groups: cfg.groups.map(g => g.name), newsOnly: cfg.groups.map((g, i) => g.newsOnly ? i : -1).filter(i => i >= 0), title: cfg.title, site, hotOrder: cfg.hotOrder, shop: cfg.shop, house, houseKinds };
 const inject = html => html.replace('/*CFG*/null', JSON.stringify(client).replace(/</g, '\\u003c'));
 const names = cfg.dealGroups.map(g => g.name).join('·'), newsNames = cfg.groups.map(g => g.name).join('·');
 const PAGES = {
