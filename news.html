@@ -94,7 +94,7 @@ const DOW='일월화수목금토';
 const st={reg:-1,q:'',shown:20};
 let NEWS=[];
 
-document.title=`${CFG.area} 부동산 뉴스`;$('h1').innerHTML=esc(CFG.area)+'<br>부동산 뉴스';$('areaN').textContent=REG.join('·');
+document.title=`${CFG.newsArea} 부동산 뉴스`;$('h1').innerHTML=esc(CFG.newsArea)+'<br>부동산 뉴스';$('areaN').textContent=REG.join('·');
 $('oname').textContent=OFFICE.logo?'':OFFICE.name;
 if(OFFICE.logo){$('logo').innerHTML=`<img alt="${esc(OFFICE.name)} 로고" src="${esc(OFFICE.logo)}">`;document.querySelector('link[rel=icon]').href=OFFICE.logo}else $('logo').remove();
 const PH=OFFICE.phone||OFFICE.mobile||'';$('callNo').textContent=PH;if(PH)$('call').href='tel:'+PH.replace(/[^0-9]/g,'');else $('call').remove();
@@ -102,7 +102,7 @@ if(CFG.shop)document.querySelector('a.link2[href="card.html"]').insertAdjacentHT
 $('office').textContent=[OFFICE.name,OFFICE.ceo&&'대표 '+OFFICE.ceo,OFFICE.regNo&&'등록번호 '+OFFICE.regNo,OFFICE.address,OFFICE.phone].filter(Boolean).join(' · ');
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
-$('shareTop').onclick=async()=>{const t=`${OFFICE.name} ${CFG.area} 부동산 뉴스`;try{if(navigator.share)await navigator.share({title:t,url:location.href});else{await navigator.clipboard.writeText(`${t} ${location.href}`);toast('링크를 복사했어요')}}catch(e){}};
+$('shareTop').onclick=async()=>{const t=`${OFFICE.name} ${CFG.newsArea} 부동산 뉴스`;try{if(navigator.share)await navigator.share({title:t,url:location.href});else{await navigator.clipboard.writeText(`${t} ${location.href}`);toast('링크를 복사했어요')}}catch(e){}};
 
 // 한국 시간 기준 날짜
 const kst=iso=>new Date(Date.parse(iso)+9*36e5);

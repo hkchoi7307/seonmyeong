@@ -57,7 +57,7 @@ export async function runShop(cfg, KEY) {
   const all = [], recent = new Set(months().slice(0, CACHE_AFTER));
   let fetched = 0;
   try {
-    for (const r of cfg.regions) for (const ym of months()) {
+    for (const r of cfg.dealRegions) for (const ym of months()) {
       const cf = new URL(`shop_${r.code}_${ym}.json`, CACHE);
       let items;
       if (!recent.has(ym) && existsSync(cf)) items = JSON.parse(readFileSync(cf, 'utf8'));

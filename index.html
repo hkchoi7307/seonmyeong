@@ -178,8 +178,8 @@ function load(d){
   deals=d.D.map((r,i)=>{const [dg,ap,area,floor,price,day,year,fl,prev]=r;const reg=d.pts[dg][1];
     const cx=!!(fl&2);return {i,dg,reg,apt:d.apts[ap],ap,area,floor,price,day,year,direct:!!(fl&1),cx,prev,hot:!cx&&prev>0&&price>prev,py:Math.round(area*.4)}});
   latest=Math.max(...deals.map(x=>x.day));
-  $('regions').innerHTML=['전체',...REG.map(r=>r.n)].map((n,i)=>`<button type="button" class="chip" data-r="${i-1}" aria-pressed="${i==0}">${n}</button>`).join('');
-  if(REG.length<2)$('regions').hidden=true;
+  $('regions').innerHTML=['전체',...REG.map(r=>r.n)].map((n,i)=>`<button type="button" class="chip" data-r="${i-1}" aria-pressed="${i==0}"${CFG.newsOnly.includes(i-1)?' hidden':''}>${n}</button>`).join('');
+  if(REG.length-CFG.newsOnly.length<2)$('regions').hidden=true;
   $('regions').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.reg=+b.dataset.r;st.dong=-1;st.shown=50;render()};
   const ld=dayStr(latest),hot30=deals.filter(x=>x.hot&&x.day>latest-30).length;
   $('stats').innerHTML=[[`${ld.m}월 ${ld.d}일 거래`,deals.filter(x=>x.day==latest&&!x.cx).length],['최근 7일 거래',deals.filter(x=>x.day>latest-7&&!x.cx).length],['30일 신고가',hot30]].map(([l,v],i)=>`<div class="stat"><small>${l}</small><b>${i==2?'<svg class="upa" viewBox="0 0 16 18" aria-label="상승"><path d="M8 1 15 9H10.5V17H5.5V9H1Z" fill="currentColor"/></svg>':''}${v}<span>건</span></b></div>`).join('');
