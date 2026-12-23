@@ -171,8 +171,8 @@ function render(){
   $('list').innerHTML=h;
   if($('more'))$('more').onclick=()=>{st.shown+=30;render()};
 }
-$('regions').innerHTML=['전체',...REG].map((n,i)=>`<button type="button" class="chip" data-r="${i-1}">${esc(n)}</button>`).join('');
-if(REG.length<2)$('regions').hidden=true;
+$('regions').innerHTML=['전체',...REG].map((n,i)=>`<button type="button" class="chip" data-r="${i-1}"${CFG.newsOnly.includes(i-1)?' hidden':''}>${esc(n)}</button>`).join('');
+if(REG.length-CFG.newsOnly.length<2)$('regions').hidden=true;
 $('regions').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.reg=+b.dataset.r;st.shown=30;render()};
 $('uses').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.use=+b.dataset.u;st.shown=30;render()};
 for(const [id,k,f] of [['per','per',Number],['sort','sort',String],['kind','kind',Number]])$(id).onchange=e=>{st[k]=f(e.target.value);st.shown=30;render()};

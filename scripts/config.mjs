@@ -42,7 +42,7 @@ export function loadConfig() {
   const regions = (raw.regions || []).map(r => ({ code: s(r.code), name: s(r.name) })).filter(r => /^\d{5}$/.test(r.code));
 
   // 지역 버튼(묶음). 예전 설정 도우미의 dongs 형식도 읽어요.
-  let groups = (raw.groups || []).map(g => ({ name: s(g.name), code: s(g.code), dongs: (g.dongs || []).map(s).filter(Boolean), news: (g.news || []).map(s).filter(Boolean) }));
+  let groups = (raw.groups || []).map(g => ({ name: s(g.name), code: s(g.code), dongs: (g.dongs || []).map(s).filter(Boolean), news: (g.news || []).map(s).filter(Boolean), newsOnly: g.newsOnly === true }));
   const coords = { ...(raw.coords || {}) };
   if (!groups.length && Array.isArray(raw.dongs)) {
     for (const d of raw.dongs) {
@@ -59,17 +59,22 @@ export function loadConfig() {
     const had = g.dongs.length;
     g.dongs = [...new Set(g.dongs.map(baseDong))].filter(d => !merged.some(m => m.name !== g.name && m.code === g.code && m.dongs.includes(d)));
     if (!g.name || (had && !g.dongs.length) || !(g.code || g.dongs.length)) continue;
-    const same = merged.find(m => m.name === g.name && m.code === g.code && !!m.dongs.length === !!g.dongs.length);
+    const same = merged.find(m => m.name === g.name && m.code === g.code && m.newsOnly === g.newsOnly && !!m.dongs.length === !!g.dongs.length);
     if (same) { same.dongs = [...new Set([...same.dongs, ...g.dongs])]; same.news = [...new Set([...same.news, ...g.news])]; }
     else merged.push(g);
   }
   groups = merged;
   if (!groups.length) groups = regions.map(r => ({ name: short(r.name) || r.code, code: r.code, dongs: [], news: [] }));
 
-  const area = s(raw.area) || groups.map(g => g.name).slice(0, 3).join('·');
+  // newsOnly 지역: 뉴스에만 나오고 실거래가(아파트·상가)와 명함 시세에서는 빠져요
+  const dealGroups = groups.filter(g => !g.newsOnly), newsOnly = groups.filter(g => g.newsOnly);
+  const area = s(raw.area) || dealGroups.map(g => g.name).slice(0, 3).join('·');
   const n = raw.news || {};
   const cfg = {
-    office, area, regions, groups, coords,
+    office, area, regions, groups, dealGroups, coords,
+    newsArea: [area, ...newsOnly.map(g => g.name.replace(/(?<=..)[시군구]$/, ''))].join('·'),
+    // 실거래가를 받을 지역 (뉴스에만 쓰는 지역은 받지 않아요)
+    dealRegions: regions.filter(r => !newsOnly.some(g => g.code === r.code) || dealGroups.some(g => g.code === r.code || !g.code)),
     color: /^#[0-9a-f]{6}$/i.test(s(raw.color)) ? s(raw.color) : '#1f5fd1',
     title: s(raw.title) || `${area} 아파트 실거래가 · 신고가`,
     description: s(raw.description),
@@ -90,8 +95,8 @@ export const short = name => (name || '').split(/\s+/).pop();
 
 // 거래 한 건이 어느 지역 버튼에 들어가는지 (없으면 -1 = 빼요)
 export function groupOf(cfg, lawd, dong) {
-  let i = cfg.groups.findIndex(g => g.dongs.includes(dong) && (!g.code || g.code === lawd));
-  if (i < 0) i = cfg.groups.findIndex(g => !g.dongs.length && g.code === lawd);
+  let i = cfg.groups.findIndex(g => !g.newsOnly && g.dongs.includes(dong) && (!g.code || g.code === lawd));
+  if (i < 0) i = cfg.groups.findIndex(g => !g.newsOnly && !g.dongs.length && g.code === lawd);
   return i;
 }
 

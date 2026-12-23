@@ -33,12 +33,12 @@ if (site && !site.endsWith('/')) site += '/';
 
 // 페이지에 넣을 설정 (화면에 필요한 것만)
 const O = cfg.office;
-const client = { office: O, color: cfg.color, area: cfg.area, groups: cfg.groups.map(g => g.name), title: cfg.title, site, shop: cfg.shop };
+const client = { office: O, color: cfg.color, area: cfg.area, newsArea: cfg.newsArea, groups: cfg.groups.map(g => g.name), newsOnly: cfg.groups.map((g, i) => g.newsOnly ? i : -1).filter(i => i >= 0), title: cfg.title, site, shop: cfg.shop };
 const inject = html => html.replace('/*CFG*/null', JSON.stringify(client).replace(/</g, '\\u003c'));
-const names = cfg.groups.map(g => g.name).join('·');
+const names = cfg.dealGroups.map(g => g.name).join('·'), newsNames = cfg.groups.map(g => g.name).join('·');
 const PAGES = {
   'index.html': { title: cfg.title, desc: cfg.description || `${O.name}에서 알려 드리는 ${names} 아파트 실거래가와 신고가. 지도에서 바로 확인하세요. 매일 새벽 갱신.`, og: 'og.png' },
-  'news.html': { title: `${cfg.area} 부동산 뉴스`, desc: `${O.name}에서 매일 새벽 모아 드리는 ${names} 재건축·분양·시세 소식.`, og: 'og-news.png' },
+  'news.html': { title: `${cfg.newsArea} 부동산 뉴스`, desc: `${O.name}에서 매일 새벽 모아 드리는 ${newsNames} 재건축·분양·시세 소식.`, og: 'og-news.png' },
   'card.html': { title: `${O.name}${O.ceo ? ` · ${O.ceo} 대표` : ''}`, desc: `오늘의 ${cfg.area} 신고가와 부동산 뉴스가 매일 새로 담기는 명함이에요. 눌러서 뒤집어 보세요.`, og: 'og-card.png' },
 };
 if (cfg.shop) PAGES['shop.html'] = { title: `${cfg.area} 상가 실거래가`, desc: `${O.name}에서 알려 드리는 ${names} 상가·사무실·건물 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };

@@ -62,7 +62,7 @@ T.boot(C=>{
     b.style.color=ink;
     b.innerHTML=(logo||bars(dark?'rgba(255,255,255,.12)':v['--pink']+'40',dark?v['--gold']:v['--pink']))+`<div class="l">
       ${O.slogan?`<div class="eng" style="color:${acc}">${e(O.slogan)}</div>`:''}<div class="on" style="${O.slogan?'':`color:${acc};opacity:1;font-size:26px`}">${e(O.name)}</div>
-      <div class="big" id="big" style="margin-top:34px">${e(C.area)}</div>
+      <div class="big" id="big" style="margin-top:34px">${e(dark?C.newsArea:C.area)}</div>
       <div class="sub">${dark?'부동산 뉴스':'아파트 실거래가 · 신고가'}</div>
       <div class="rule" style="background:${acc}"></div>
       <div class="meta">${dark?'재건축 · 분양 · 시세 소식 · 매일 새벽 모음':'국토교통부 실거래 자료 · 매일 새벽 갱신'}</div>

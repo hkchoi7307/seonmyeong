@@ -80,7 +80,7 @@ async function fetchMonth1(lawd, ym) {
 const recentMonths = new Set(monthList(MONTHS));
 const full = [];
 let fresh = 0, fails = 0;
-for (const { code: lawd, name } of cfg.regions) {
+for (const { code: lawd, name } of cfg.dealRegions) {
   const list = monthList();
   console.log(`${name || lawd}: ${list.length}개월`);
   for (let i = 0; i < list.length; i++) {

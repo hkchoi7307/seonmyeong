@@ -198,7 +198,7 @@ $('regions').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d
   drawRegions();drawGroups();upd()};
 function drawGroups(){
   $('many').hidden=S.groups.length<=7;
-  $('groups').innerHTML=S.groups.length?S.groups.map((g,i)=>`<div class="grp"><input type="text" value="${esc(g.name)}" data-n="${i}" aria-label="버튼 이름"><span>${g.dongs.length?esc(g.dongs.join(', ')):`${esc((S.regions.find(r=>r.code===g.code)||{}).name||g.code)} ${S.groups.some(h=>h!==g&&h.code===g.code)?'나머지 동':'전체'}`}</span><button type="button" data-up="${i}" aria-label="위로">↑</button><button type="button" data-x="${i}" aria-label="삭제">✕</button></div>`).join(''):'<p class="tip">아직 버튼이 없어요. 위에서 지역을 추가하세요.</p>';
+  $('groups').innerHTML=S.groups.length?S.groups.map((g,i)=>`<div class="grp"><input type="text" value="${esc(g.name)}" data-n="${i}" aria-label="버튼 이름"><span>${g.dongs.length?esc(g.dongs.join(', ')):`${esc((S.regions.find(r=>r.code===g.code)||{}).name||g.code)} ${S.groups.some(h=>h!==g&&h.code===g.code)?'나머지 동':'전체'}`}${g.newsOnly?' · 뉴스에만 표시':''}</span><button type="button" data-up="${i}" aria-label="위로">↑</button><button type="button" data-x="${i}" aria-label="삭제">✕</button></div>`).join(''):'<p class="tip">아직 버튼이 없어요. 위에서 지역을 추가하세요.</p>';
 }
 $('groups').oninput=e=>{const n=e.target.dataset.n;if(n!=null){S.groups[+n].name=e.target.value;upd(true)}};
 $('groups').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -213,7 +213,7 @@ F.forEach(f=>$(f).oninput=()=>upd(true));$('callMobile').onchange=()=>upd(true);
 function build(){
   const o={};F.forEach(f=>o[f]=$(f).value.trim());if(!o.position)o.position='대표 공인중개사';
   o.callMobile=$('callMobile').value==='1';o.logo=S.logo;o.photo=S.photo;
-  const groups=S.groups.filter(g=>g.name.trim()).map(g=>g.dongs.length?{name:g.name.trim(),code:g.code,dongs:g.dongs}:{name:g.name.trim(),code:g.code});
+  const on=S.groups.filter(g=>g.name.trim()),groups=on.map(g=>g.dongs.length?{name:g.name.trim(),code:g.code,dongs:g.dongs}:{name:g.name.trim(),code:g.code}).map((o,i)=>on[i].newsOnly?{...o,newsOnly:true}:o);
   // 버튼을 하나도 안 만들었으면 추가한 지역 전체를 버튼으로
   const area=$('area').value.trim();
   const extra=$('extra').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
@@ -240,7 +240,7 @@ function loadCfg(c){if(!c||!c.office)return;F.forEach(f=>$(f).value=c.office[f]|
   S.color=c.color||S.color;S.logo=c.office.logo||'';S.photo=c.office.photo||'';S.regions=c.regions||[];
   if(S.logo){$('logoName').textContent=S.logo;$('logoImg').src=S.logo;$('logoImg').hidden=false}
   if(S.photo){$('photoName').textContent=S.photo;$('photoImg').src=S.photo;$('photoImg').hidden=false;$('pvP').src=S.photo}
-  S.groups=[];(c.groups||[]).forEach(g=>{const ds=[...new Set((g.dongs||[]).map(d=>d.replace(/동\d+가$/,'동')))];const m=S.groups.find(h=>h.name===g.name&&h.code===(g.code||'')&&!!h.dongs.length===!!ds.length);if(m)m.dongs=[...new Set([...m.dongs,...ds])];else S.groups.push({name:g.name,code:g.code||'',dongs:ds})});
+  S.groups=[];(c.groups||[]).forEach(g=>{const ds=[...new Set((g.dongs||[]).map(d=>d.replace(/동\d+가$/,'동')))];const m=S.groups.find(h=>h.name===g.name&&h.code===(g.code||'')&&!!h.dongs.length===!!ds.length);if(m)m.dongs=[...new Set([...m.dongs,...ds])];else S.groups.push({name:g.name,code:g.code||'',dongs:ds,newsOnly:g.newsOnly===true})});
   if(!S.groups.length&&c.dongs)c.dongs.forEach(d=>{const n=d.group||d.name;let g=S.groups.find(x=>x.name===n);if(!g)S.groups.push(g={name:n,code:d.code||'',dongs:[]});if(d.code)g.code=d.code;else{g.dongs.push(d.name);if(!g.code&&S.regions.length===1)g.code=S.regions[0].code}});
   if(c.area){$('area').value=c.area;areaTouched=true}if(c.news&&c.news.extra)$('extra').value=c.news.extra.join(', ');$('shop').checked=c.shop===true;
   drawRegions();drawGroups();upd()}

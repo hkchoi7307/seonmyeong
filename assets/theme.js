@@ -52,8 +52,9 @@
     let groups = (raw.groups || []).filter(g => g.name);
     if (!groups.length && raw.dongs) { const m = new Map(); raw.dongs.forEach(d => { const n = d.group || d.name; if (!m.has(n)) m.set(n, { name: n }); }); groups = [...m.values()]; }
     if (!groups.length) groups = (raw.regions || []).map(r => ({ name: (r.name || '').split(/\s+/).pop() }));
-    const area = raw.area || groups.map(g => g.name).slice(0, 3).join('·');
-    return { office: { position: '대표 공인중개사', logo: 'logo.png', ...o }, color: raw.color, area, groups: groups.map(g => g.name), title: raw.title || `${area} 아파트 실거래가 · 신고가` };
+    const isNews = g => g.newsOnly === true; // 뉴스에만 나오는 지역
+    const area = raw.area || groups.filter(g => !isNews(g)).map(g => g.name).slice(0, 3).join('·');
+    return { office: { position: '대표 공인중개사', logo: 'logo.png', ...o }, color: raw.color, area, newsArea: [area, ...groups.filter(isNews).map(g => g.name.replace(/(?<=..)[시군구]$/, ''))].join('·'), groups: groups.map(g => g.name), newsOnly: groups.map((g, i) => isNews(g) ? i : -1).filter(i => i >= 0), title: raw.title || `${area} 아파트 실거래가 · 신고가` };
   }
   // 맨 아래 저작권 표시 (흐리고 작게)
   function credit() {
