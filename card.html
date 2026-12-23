@@ -290,7 +290,7 @@ const ago=iso=>{const m=(Date.now()-Date.parse(iso))/6e4;if(m<60)return Math.max
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const b0=Date.UTC(...d.base.split('-').map((x,i)=>i==1?x-1:+x))/864e5;
   const day=n=>{const t=new Date((b0+n)*864e5);return `${t.getUTCMonth()+1}.${t.getUTCDate()}`};
-  const all=d.D.map(([dg,ap,area,floor,price,dd,year,fl,prev])=>({dong:d.pts[dg][0],apt:d.apts[ap],area,floor,price,day:dd,prev,cx:!!(fl&2)})).filter(x=>!x.cx);
+  const all=d.D.map(([dg,ap,area,floor,price,dd,year,fl,prev])=>({dong:d.pts[dg][0],home:d.pts[dg][1]===0,apt:d.apts[ap],area,floor,price,day:dd,prev,cx:!!(fl&2)})).filter(x=>!x.cx);
   const latest=Math.max(...all.map(x=>x.day));
   const hot=all.filter(x=>x.prev>0&&x.price>x.prev);
   const hot30=hot.filter(x=>x.day>latest-30);
@@ -303,7 +303,11 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   $('bDate').textContent=`${upS} 아침 갱신`;
   $('lMarket').textContent=`최근 30일 거래 ${all.filter(x=>x.day>latest-30).length}건 · 매일 새벽 갱신`;
   let pool=hot.filter(x=>x.day>latest-14);if(pool.length<3)pool=hot;
-  const pick=[...pool].sort((a,b)=>(b.price-b.prev)-(a.price-a.prev)||b.day-a.day).slice(0,3);
+  // 사무소 지역(config.json groups의 첫 번째)을 항상 먼저, 그 안에서는 많이 오른 순서로. 최근 2주에 없으면 가장 최근 것 하나를 보여 줘요
+  const byRise=(a,b)=>(b.price-b.prev)-(a.price-a.prev)||b.day-a.day;
+  let home=pool.filter(x=>x.home).sort(byRise);
+  if(!home.length)home=hot.filter(x=>x.home).sort((a,b)=>b.day-a.day||byRise(a,b)).slice(0,1);
+  const pick=[...home,...pool.filter(x=>!x.home).sort(byRise)].slice(0,3);
   const py=a=>Math.round(a*.4);
   $('deals').innerHTML=pick.length?pick.map(x=>`<a class="deal" href="./?q=${encodeURIComponent(x.apt)}"><div class="r1"><span class="nm">${esc(x.apt)}</span><span class="pr">${won(x.price)}</span></div><div class="r2"><span>${esc(x.dong)} · ${Math.round(x.area)}㎡(${py(x.area)}평) · ${x.floor}층 · ${day(x.day)}</span><span class="up">▲${won(x.price-x.prev)}</span></div></a>`).join(''):'<div class="empty">최근 신고가가 없어요</div>';
   // 띠에 신고가 한 줄씩 돌리기
