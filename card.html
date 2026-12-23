@@ -11,16 +11,17 @@
 <script>window.CFG=/*CFG*/null</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light dark;--bg:var(--cbg);--up:#d81b47;--upd:#ff7d9b;--cream:color-mix(in srgb,var(--gold) 12%,#fff)}
+:root{color-scheme:light dark;--bg:var(--cbg);--up:#d81b47;--upd:#ff7d9b;--cream:color-mix(in srgb,var(--gold) 12%,#fff);
+  --au:#c69a45;--au2:#e3c47c;--auink:#80601f} /* 금색: 선·테두리 / 어두운 바탕 글씨 / 밝은 바탕 글씨 (카톡 미리보기 그림과 같은 색) */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   background-image:radial-gradient(120% 60% at 50% -10%,light-dark(var(--paper2),var(--wine)) 0,transparent 70%);min-height:100dvh}
-.wrap{max-width:440px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.wrap{--gold:var(--au2);max-width:440px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
 a{color:inherit}
 
 /* 오늘의 시세 띠 */
-.tick{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:var(--wine2);color:var(--cream);border-radius:18px;padding:12px 14px 12px 16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(30,24,10,.22);font:inherit}
+.tick{display:block;width:100%;text-align:left;cursor:pointer;background:var(--wine2);color:var(--cream);border-radius:18px;padding:12px 14px 12px 16px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--au) 55%,transparent);box-shadow:0 6px 20px rgba(30,24,10,.22);font:inherit}
 .tick .top{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--gold)}
 .live{display:inline-flex;align-items:center;gap:5px;background:rgba(255,125,155,.16);color:#ffb3c4;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;letter-spacing:.06em}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--upd);animation:blink 1.6s infinite}
@@ -43,10 +44,10 @@ a{color:inherit}
 @keyframes peek{30%{transform:rotateY(-24deg)}60%{transform:rotateY(8deg)}100%{transform:rotateY(0)}}
 .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(40,30,10,.45),0 2px 6px rgba(40,30,10,.12)}
 .front{background:radial-gradient(80% 60% at 85% 0%,#fff 0,transparent 60%),linear-gradient(160deg,var(--paper),var(--paper2));color:var(--wine);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 22px 20px;min-height:500px;position:relative}
-.front::before{content:"";position:absolute;inset:10px;border:1px solid color-mix(in srgb,var(--pink) 45%,transparent);border-radius:15px;pointer-events:none}
+.front::before{content:"";position:absolute;inset:10px;border:1.5px solid color-mix(in srgb,var(--au) 75%,transparent);border-radius:15px;pointer-events:none}
 
 .badge{position:absolute!important;top:20px;right:20px;display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid rgba(216,27,71,.25);color:var(--up);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;position:relative;z-index:1}
-.pf{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:26px auto 0;display:block;border:4px solid #fff;box-shadow:0 0 0 1.5px var(--pink),0 10px 24px -8px rgba(40,34,20,.45);position:relative;z-index:1}
+.pf{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:26px auto 0;display:block;border:4px solid #fff;box-shadow:0 0 0 2.5px var(--au),0 10px 24px -8px rgba(40,34,20,.45);position:relative;z-index:1}
 .logo{width:96px;height:auto;margin:30px auto 8px;display:block}
 .pf:not([hidden])+.logo{width:150px;margin:2px auto -10px}
 .pf[hidden],.logo[hidden],.kind:empty{display:none}
@@ -54,10 +55,10 @@ a{color:inherit}
 .front h1.split{font-size:45px;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
 .front h1 small{display:block;font-size:18px;font-weight:600;letter-spacing:.14em;margin:4px -.14em 0 0}
 .front .kind{font-size:12px;letter-spacing:.26em;color:var(--deep);margin-right:-.26em}
-.orn{display:flex;align-items:center;gap:10px;width:62%;margin:18px auto 16px;color:var(--pink)}
-.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
-.orn i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
-.who{font-size:15px;color:var(--deep)}
+.orn{display:flex;align-items:center;gap:10px;width:62%;margin:18px auto 16px;color:var(--au)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.8}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:currentColor}
+.who{font-size:15px;font-weight:600;color:var(--auink)}
 .who b{display:block;font-size:26px;font-weight:700;color:var(--wine);letter-spacing:.12em;margin-top:2px}
 .tels{margin-top:14px;display:flex;flex-direction:column;gap:2px}
 .tels small{font-size:12px;font-weight:700;color:var(--deep);margin-right:8px;letter-spacing:.04em;vertical-align:3px}
@@ -66,8 +67,10 @@ a{color:inherit}
 .turn{margin-top:auto;display:inline-flex;align-items:center;gap:6px;background:var(--wine);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;position:relative;z-index:1}
 .front .turn{margin-top:22px}
 .turn svg{width:16px;height:16px}
+.front .turn svg,.acts .call svg{color:var(--au2)}
 
 .back{transform:rotateY(180deg);background:radial-gradient(90% 50% at 100% 0%,var(--wineglow) 0,transparent 70%),linear-gradient(170deg,var(--wine),var(--wine2));color:var(--cream);padding:20px 18px 18px;display:flex;flex-direction:column}
+.back::before{content:"";position:absolute;inset:0;border:1.5px solid color-mix(in srgb,var(--au) 60%,transparent);border-radius:inherit;pointer-events:none}
 .bh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bh h2{font-size:19px;font-weight:700;margin:0}
 .bh small{font-size:12px;color:var(--goldsoft)}
@@ -93,7 +96,7 @@ a{color:inherit}
 .acts{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
 .acts .act{grid-column:span 2}.acts .wide{grid-column:span 3;flex-direction:row;gap:8px;min-height:56px;font-size:16px}
 .act.kakao{background:#fee500;border-color:#fee500;color:#191600}.act.kakao svg{color:#191600}
-.acts .call{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wine);color:#fff;text-decoration:none;border-radius:16px;min-height:56px;font-size:18px;font-weight:800;box-shadow:0 8px 18px -8px rgba(40,34,20,.7)}
+.acts .call{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wine);color:#fff;border:1.5px solid var(--au);text-decoration:none;border-radius:16px;min-height:56px;font-size:18px;font-weight:800;box-shadow:0 8px 18px -8px rgba(40,34,20,.7)}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:72px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer}
 .act svg,.call svg{width:22px;height:22px;flex:none}
 .act svg{color:var(--pink2)}
@@ -107,7 +110,7 @@ a{color:inherit}
 button.lk{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .lk[hidden]{display:none}
 
-/* 매물 접수 창 */
+/* 매물 접수·집 구해요 창 */
 .sell{width:100%;max-width:440px;max-height:min(90dvh,820px);margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);overflow:hidden}
 .sell[open]{display:flex;flex-direction:column}
 .sell::backdrop{background:rgba(0,0,0,.55)}
@@ -118,7 +121,7 @@ button.lk{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .sell fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
 .sell legend,.sell .f>span{display:block;padding:0;margin-bottom:6px;font-size:14px;font-weight:700}
 .sell .f{display:block;margin-bottom:16px}
-.sell .f small{font-weight:500;color:var(--mute)}
+.sell legend small,.sell .f small{font-weight:500;color:var(--mute)}
 .sell .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sell .two>*{min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -184,6 +187,7 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
 
 <div class="links">
   <button class="lk" id="lSell" type="button" hidden><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M12 11v6M9 14h6"/></svg></span><span><b>매물접수하기</b><small>파실 집·세놓을 집을 문자로 알려 주세요</small></span><span class="go">›</span></button>
+  <button class="lk" id="lBuy" type="button" hidden><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m7.5 11 3.5-3 3.5 3"/><path d="M8.8 10.2V14.5h4.4v-4.3"/></svg></span><span><b>집 구해요</b><small>원하는 지역과 예산을 문자로 알려 주세요</small></span><span class="go">›</span></button>
   <a class="lk" href="./"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span><span><b id="lMarketT">아파트 실거래가</b><small id="lMarket">매일 새벽 국토부 자료로 갱신</small></span><span class="go">›</span></a>
   <a class="lk dark" href="news.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg></span><span><b id="lNewsT">부동산 뉴스</b><small id="lNews">우리 동네 소식</small></span><span class="go">›</span></a>
 </div>
@@ -204,6 +208,25 @@ footer{font-size:12px;color:var(--mute);text-align:center;margin-top:20px;line-h
       <label class="f"><span>입주 가능일 <small>(선택)</small></span><input name="move" maxlength="30" autocomplete="off" placeholder="예: 협의 가능"></label>
     </div>
     <label class="f"><span>참고할 내용 <small>(선택)</small></span><textarea name="memo" rows="2" maxlength="300" placeholder="예: 남향, 작년에 수리했어요"></textarea></label>
+    <label class="f"><span>성함 <small>(선택)</small></span><input name="who" maxlength="30" autocomplete="name"></label>
+    <button class="send" type="submit">문자 앱에서 확인하고 보내기</button>
+    <p class="tip">작성한 내용이 문자 앱으로 옮겨져요. 문자를 전송해야 접수가 끝나며, 이 페이지에는 내용이 저장되지 않아요.</p>
+  </form>
+</dialog>
+
+<dialog class="sell" id="buy" aria-labelledby="buyT">
+  <header><h2 id="buyT">집 구해요</h2><button class="x" id="buyX" type="button" aria-label="닫기">×</button></header>
+  <form id="buyF">
+    <fieldset><legend>어떤 거래를 원하세요?</legend><div class="chips"><label><input type="radio" name="deal" value="매매" checked><span>매매</span></label><label><input type="radio" name="deal" value="전세"><span>전세</span></label><label><input type="radio" name="deal" value="월세"><span>월세</span></label></div></fieldset>
+    <fieldset><legend>어떤 곳을 찾으세요?</legend><div class="chips"><label><input type="radio" name="kind" value="아파트" checked><span>아파트</span></label><label><input type="radio" name="kind" value="빌라·주택"><span>빌라·주택</span></label><label><input type="radio" name="kind" value="오피스텔"><span>오피스텔</span></label><label><input type="radio" name="kind" value="원룸"><span>원룸</span></label><label><input type="radio" name="kind" value="상가·사무실"><span>상가·사무실</span></label></div></fieldset>
+    <fieldset><legend>원하는 지역 <small>(여러 곳 선택 가능)</small></legend><div class="chips" id="buyG"></div></fieldset>
+    <label class="f"><span>동네·단지 이름 <small>(선택)</small></span><input name="place" maxlength="100" autocomplete="off" placeholder="예: 자양동, 건대입구역 근처"></label>
+    <label class="f"><span id="buyP">매매 예산</span><input name="price" required maxlength="50" autocomplete="off" placeholder="예: 9억까지"></label>
+    <div class="two">
+      <label class="f"><span>면적·방 수 <small>(선택)</small></span><input name="size" maxlength="30" autocomplete="off" placeholder="예: 25평, 방 3개"></label>
+      <label class="f"><span>입주 희망일 <small>(선택)</small></span><input name="move" maxlength="30" autocomplete="off" placeholder="예: 내년 3월"></label>
+    </div>
+    <label class="f"><span>참고할 내용 <small>(선택)</small></span><textarea name="memo" rows="2" maxlength="300" placeholder="예: 역에서 가깝고 주차되는 곳"></textarea></label>
     <label class="f"><span>성함 <small>(선택)</small></span><input name="who" maxlength="30" autocomplete="name"></label>
     <button class="send" type="submit">문자 앱에서 확인하고 보내기</button>
     <p class="tip">작성한 내용이 문자 앱으로 옮겨져요. 문자를 전송해야 접수가 끝나며, 이 페이지에는 내용이 저장되지 않아요.</p>
@@ -244,22 +267,35 @@ if(OFFICE.photo){$('photo').src=OFFICE.photo;$('photo').alt=(OFFICE.ceo||OFFICE.
 $('aMap').href='https://map.naver.com/p/search/'+encodeURIComponent(OFFICE.mapQuery);
 $('foot').innerHTML=[[OFFICE.name,OFFICE.ceo&&'대표 '+OFFICE.ceo,OFFICE.regNo&&'등록번호 '+OFFICE.regNo].filter(Boolean).map(esc).join(' · '),esc(OFFICE.address),'실거래가: 국토교통부 공개 자료 · 뉴스: 구글 뉴스'].filter(Boolean).join('<br>');
 
-// 매물 접수: 적은 내용을 문자 앱으로 넘겨요 (서버에 저장하지 않아요)
+// 매물 접수·집 구해요: 적은 내용을 문자 앱으로 넘겨요 (서버에 저장하지 않아요)
 if(mob){
-  const box=$('sell'),form=$('sellF');
-  const PRICE={매매:['희망 매매가','예: 9억 5천'],전세:['희망 전세금','예: 5억'],월세:['희망 보증금·월세','예: 보증금 3천에 월 120']};
-  $('lSell').hidden=false;
-  $('lSell').onclick=()=>box.showModal();
-  $('sellX').onclick=()=>box.close();
-  box.onclick=e=>{if(e.target===box)box.close()};
-  form.deal.forEach(r=>r.onchange=()=>{[$('sellP').textContent,form.price.placeholder]=PRICE[form.deal.value]});
-  form.onsubmit=e=>{
-    e.preventDefault();
+  const sheet=(id,open,price,title,rows,valid)=>{
+    const box=$(id),form=$(id+'F');
     const v=n=>form[n].value.trim();
-    if(!v('place')){form.place.value='';form.reportValidity();return}
-    const body=['[매물접수]',...[['거래',v('deal')],['종류',v('kind')],['주소',v('place')],[PRICE[v('deal')][0],v('price')],['면적',v('size')],['입주 가능일',v('move')],['참고',v('memo')],['성함',v('who')]].filter(x=>x[1]).map(x=>x.join(': '))].join('\n');
-    location.href=`sms:${mob}?&body=${encodeURIComponent(body)}`;
+    $(open).hidden=false;
+    $(open).onclick=()=>box.showModal();
+    $(id+'X').onclick=()=>box.close();
+    box.onclick=e=>{if(e.target===box)box.close()};
+    form.deal.forEach(r=>r.onchange=()=>{[$(id+'P').textContent,form.price.placeholder]=price[form.deal.value]});
+    form.onsubmit=e=>{
+      e.preventDefault();
+      // 빈칸만 적은 필수 항목은 비워서 다시 안내해요
+      const blank=[...form.querySelectorAll('input[required]')].find(i=>!i.value.trim());
+      if(blank){blank.value='';form.reportValidity();return}
+      if(valid&&!valid(form,v))return;
+      const body=[title,...rows(form,v,price[v('deal')][0]).filter(x=>x[1]).map(x=>x.join(': '))].join('\n');
+      location.href=`sms:${mob}?&body=${encodeURIComponent(body)}`;
+    };
   };
+  sheet('sell','lSell',{매매:['희망 매매가','예: 9억 5천'],전세:['희망 전세금','예: 5억'],월세:['희망 보증금·월세','예: 보증금 3천에 월 120']},'[매물접수]',
+    (f,v,p)=>[['거래',v('deal')],['종류',v('kind')],['주소',v('place')],[p,v('price')],['면적',v('size')],['입주 가능일',v('move')],['참고',v('memo')],['성함',v('who')]]);
+
+  $('buyG').innerHTML=[...REGN.filter((_,i)=>!CFG.newsOnly.includes(i)),'다른 지역'].map(g=>`<label><input type="checkbox" name="area" value="${esc(g)}"><span>${esc(g)}</span></label>`).join('');
+  const areas=f=>[...f.querySelectorAll('[name=area]:checked')].map(i=>i.value).join(', ');
+  $('buyF').addEventListener('input',e=>e.currentTarget.place.setCustomValidity(''));
+  sheet('buy','lBuy',{매매:['매매 예산','예: 9억까지'],전세:['전세 예산','예: 5억까지'],월세:['보증금·월세 예산','예: 보증금 3천에 월 120까지']},'[집 구해요]',
+    (f,v,p)=>[['거래',v('deal')],['종류',v('kind')],['지역',areas(f)],['동네·단지',v('place')],[p,v('price')],['면적·방 수',v('size')],['입주 희망일',v('move')],['참고',v('memo')],['성함',v('who')]],
+    (f,v)=>{if(areas(f)||v('place'))return true;f.place.setCustomValidity('원하는 지역을 고르거나 동네 이름을 적어 주세요');f.reportValidity();return false});
 }
 
 // 뒤집기
@@ -279,8 +315,10 @@ $('aSave').onclick=()=>{
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('연락처 파일을 열면 저장돼요');
 };
 // 보내기 (카톡 등)
+// 카톡은 한 번 본 주소의 미리보기를 기억해요. 그림이 바뀌면 보내는 주소(?v=)도 바뀌게 해서 항상 새 그림이 나오게 해요
+const ogV=(document.querySelector('meta[property="og:image"]')?.content.match(/-([0-9a-f]{10})\.png$/)||[])[1];
 $('aShare').onclick=async()=>{
-  const url=location.origin+location.pathname,text=`${OFFICE.name}${OFFICE.ceo?' '+OFFICE.ceo+' 대표':''} 명함이에요. 오늘의 ${AREA} 시세와 뉴스도 함께 보세요.`;
+  const url=location.origin+location.pathname+(ogV?'?v='+ogV:''),text=`${OFFICE.name}${OFFICE.ceo?' '+OFFICE.ceo+' 대표':''} 명함이에요. 오늘의 ${AREA} 시세와 뉴스도 함께 보세요.`;
   if(navigator.share){try{await navigator.share({title:OFFICE.name,text,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);toast('주소를 복사했어요. 카톡에 붙여 넣으세요')}catch(e){toast('주소: '+url)}
 };
