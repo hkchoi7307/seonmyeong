@@ -30,10 +30,11 @@ console.log('지역 낱말:', AREAS.map((w, i) => `${cfg.groups[i].name}=[${w.jo
 // 직접 적은 단지·역 이름이 제목에 있으면 지역 이름이 없어도 기사를 남겨요.
 // 긴 이름(6자 이상)은 띄어쓰기가 달라도 같은 이름으로 봐요. 짧은 이름은 '한강 현대건설' 같은 다른 말과 섞여서 그대로만 찾아요.
 const flat = t => t.replace(/\s+/g, '');
-const hasExtra = t => cfg.news.extra.some(w => t.includes(w) || (flat(w).length >= 6 && flat(t).includes(flat(w))));
+const hasName = (t, w) => t.includes(w) || (flat(w).length >= 6 && flat(t).includes(flat(w)));
+const hasExtra = t => cfg.news.extra.some(w => hasName(t, w));
 
 const RE_WORDS = /아파트|부동산|재건축|재개발|리모델링|분양|청약|전세|월세|매매|집값|시세|신고가|실거래|입주|정비|조합|토지거래|단지|주택|래미안|자이|힐스테이트|아크로|푸르지오|디에이치|르엘|써밋|e편한|더샵|롯데캐슬|아이파크|데시앙|오티에르/;
-const NOISE = /소방|화재|음식물|쓰레기|세미나|봉사|기부|축제|부고|인사\]/;
+const NOISE = /소방|화재|서 불(?![가-힣])|대피|분신|음식물|쓰레기|세미나|봉사|기부|축제|부고|인사\]/;
 const NOT_NEWS = /브런치|프리미엄콘텐츠|^Daum$|블로그|티스토리|YouTube|유튜브|카페/i;
 const KEEP_DAYS = 30, KEEP_MAX = 60;
 
@@ -74,7 +75,10 @@ async function search(q) {
 let old = [];
 if (existsSync(OUT)) { try { old = JSON.parse(readFileSync(OUT, 'utf8')).items || []; } catch {} }
 // 지역 설정이 바뀌었으면 예전 기사의 지역 표시를 다시 계산해요
-const areasOf = t => AREAS.map((ws, i) => ws.some(w => t.includes(w)) ? i : -1).filter(i => i >= 0);
+// 지역 낱말은 다른 낱말의 뒷부분이면 세지 않아요 (관악구 '미성동', '화성동탄' 은 성동이 아니에요). '서울성동구'처럼 붙여 쓴 것은 세요.
+const hasWord = (t, w) => t.split(w).slice(0, -1).some(before => !/[가-힣]$/.test(before) || before.endsWith('서울'));
+// groups 의 places: 제목에 지역 이름이 없어도 이 역·단지·동 이름이 있으면 그 지역 기사로 봐요
+const areasOf = t => AREAS.map((ws, i) => ws.some(w => hasWord(t, w)) || (cfg.groups[i].places || []).some(w => hasName(t, w)) ? i : -1).filter(i => i >= 0);
 const keep = t => { const a = areasOf(t); return (a.length || GENERAL.some(g => t.includes(g)) || hasExtra(t)) && RE_WORDS.test(t) && !NOISE.test(t) ? a : null; };
 old = old.map(x => ({ ...x, a: keep(x.t) })).filter(x => x.a);
 

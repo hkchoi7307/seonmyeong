@@ -360,7 +360,11 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
 fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{
   const L=(n.items||[]).slice().sort((a,b)=>Date.parse(b.p)-Date.parse(a.p));
   $('lNews').textContent=`오늘 소식 ${L.filter(x=>Date.now()-Date.parse(x.p)<864e5).length}건 · ${REGN.join('·')}`;
-  $('news').innerHTML=L.length?L.slice(0,3).map(x=>`<a class="nw" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.t)}</b><small>${(x.a||[]).map(i=>REGN[i]).filter(Boolean).join('·')}${(x.a||[]).length?' · ':''}${esc(x.s)} · ${ago(x.p)}</small></a>`).join(''):'<div class="empty">새 뉴스가 없어요</div>';
+  // 지역 순서(config.json groups)대로 최근 1주 기사를 한 건씩. 모자라면 남은 최신 기사로 채워요. 전체 목록(news.html)은 최신순이에요
+  const N=[];
+  REGN.forEach((_,g)=>{const x=N.length<3&&L.find(x=>(x.a||[])[0]===g&&Date.now()-Date.parse(x.p)<7*864e5);if(x)N.push(x)});
+  for(const x of L)if(N.length<3&&!N.includes(x))N.push(x);
+  $('news').innerHTML=N.length?N.map(x=>`<a class="nw" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.t)}</b><small>${(x.a||[]).map(i=>REGN[i]).filter(Boolean).join('·')}${(x.a||[]).length?' · ':''}${esc(x.s)} · ${ago(x.p)}</small></a>`).join(''):'<div class="empty">새 뉴스가 없어요</div>';
 }).catch(()=>{$('news').innerHTML='<div class="empty">뉴스를 불러오지 못했어요</div>'});
 });
 </script>
