@@ -82,6 +82,8 @@ export function loadConfig() {
     news: { queries: (n.queries || []).map(s).filter(Boolean), extra: (n.extra || []).map(s).filter(Boolean), general: (n.general || []).map(s).filter(Boolean) },
     siteUrl: s(raw.siteUrl),
     shop: raw.shop === true,
+    // 빌라·단독 실거래가를 받을 지역 (regions 에 있는 코드만)
+    house: regions.filter(r => (raw.house || []).map(s).includes(r.code)),
   };
   cfg.ready = !!(office.name && regions.length);
   return cfg;

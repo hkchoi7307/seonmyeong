@@ -158,7 +158,7 @@ let DB,deals=[],latest=0;
 
 // 헤더·푸터 사무실 정보
 document.title=CFG.title;$('h1').innerHTML=esc(CFG.area)+' 아파트<br>실거래가 · 신고가';
-$('links2').innerHTML=(CFG.shop?'<a class="link2" href="shop.html">상가</a>':'')+'<a class="link2" href="news.html">뉴스</a><a class="link2" href="card.html">명함</a>';
+$('links2').innerHTML=(CFG.shop?'<a class="link2" href="shop.html">상가</a>':'')+(CFG.house?'<a class="link2" href="house.html">빌라·단독</a>':'')+'<a class="link2" href="news.html">뉴스</a><a class="link2" href="card.html">명함</a>';
 $('oname').innerHTML=OFFICE.logo?'':OFFICE.name?esc(OFFICE.name):blank('사무소 이름');
 if(OFFICE.logo){$('logo').innerHTML=`<img alt="${esc(OFFICE.name)} 로고" src="${esc(OFFICE.logo)}">`;document.querySelector('link[rel=icon]').href=OFFICE.logo}else $('logo').remove();
 $('callNo').innerHTML=OFFICE.phone?esc(OFFICE.phone):blank('전화번호');
