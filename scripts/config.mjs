@@ -42,7 +42,7 @@ export function loadConfig() {
   const regions = (raw.regions || []).map(r => ({ code: s(r.code), name: s(r.name) })).filter(r => /^\d{5}$/.test(r.code));
 
   // 지역 버튼(묶음). 예전 설정 도우미의 dongs 형식도 읽어요.
-  let groups = (raw.groups || []).map(g => ({ name: s(g.name), code: s(g.code), dongs: (g.dongs || []).map(s).filter(Boolean), news: (g.news || []).map(s).filter(Boolean), newsOnly: g.newsOnly === true }));
+  let groups = (raw.groups || []).map(g => ({ name: s(g.name), code: s(g.code), dongs: (g.dongs || []).map(s).filter(Boolean), news: (g.news || []).map(s).filter(Boolean), places: (g.places || []).map(s).filter(Boolean), newsOnly: g.newsOnly === true }));
   const coords = { ...(raw.coords || {}) };
   if (!groups.length && Array.isArray(raw.dongs)) {
     for (const d of raw.dongs) {
@@ -60,7 +60,7 @@ export function loadConfig() {
     g.dongs = [...new Set(g.dongs.map(baseDong))].filter(d => !merged.some(m => m.name !== g.name && m.code === g.code && m.dongs.includes(d)));
     if (!g.name || (had && !g.dongs.length) || !(g.code || g.dongs.length)) continue;
     const same = merged.find(m => m.name === g.name && m.code === g.code && m.newsOnly === g.newsOnly && !!m.dongs.length === !!g.dongs.length);
-    if (same) { same.dongs = [...new Set([...same.dongs, ...g.dongs])]; same.news = [...new Set([...same.news, ...g.news])]; }
+    if (same) { same.dongs = [...new Set([...same.dongs, ...g.dongs])]; same.news = [...new Set([...same.news, ...g.news])]; same.places = [...new Set([...same.places, ...g.places])]; }
     else merged.push(g);
   }
   groups = merged;
