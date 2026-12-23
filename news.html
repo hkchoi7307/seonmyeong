@@ -98,7 +98,7 @@ document.title=`${CFG.newsArea} 부동산 뉴스`;$('h1').innerHTML=esc(CFG.news
 $('oname').textContent=OFFICE.logo?'':OFFICE.name;
 if(OFFICE.logo){$('logo').innerHTML=`<img alt="${esc(OFFICE.name)} 로고" src="${esc(OFFICE.logo)}">`;document.querySelector('link[rel=icon]').href=OFFICE.logo}else $('logo').remove();
 const PH=OFFICE.phone||OFFICE.mobile||'';$('callNo').textContent=PH;if(PH)$('call').href='tel:'+PH.replace(/[^0-9]/g,'');else $('call').remove();
-if(CFG.house)document.querySelector('a.link2[href="card.html"]').insertAdjacentHTML('beforebegin','<a class="link2" href="house.html">빌라·단독</a>');
+if(CFG.house)document.querySelector('a.link2[href="card.html"]').insertAdjacentHTML('beforebegin','<a class="link2" href="house.html">'+CFG.houseKinds+'</a>');
 if(CFG.shop)document.querySelector('a.link2[href="card.html"]').insertAdjacentHTML('beforebegin','<a class="link2" href="shop.html">상가 실거래가</a>');
 $('office').textContent=[OFFICE.name,OFFICE.ceo&&'대표 '+OFFICE.ceo,OFFICE.regNo&&'등록번호 '+OFFICE.regNo,OFFICE.address,OFFICE.phone].filter(Boolean).join(' · ');
 
