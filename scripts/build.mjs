@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, cpSync, rea
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { loadConfig, ROOT } from './config.mjs';
+import { loadConfig, short, ROOT } from './config.mjs';
 
 const cfg = loadConfig();
 // 워크플로가 '올릴지 말지' 알 수 있게 알려 줘요
@@ -33,7 +33,10 @@ if (site && !site.endsWith('/')) site += '/';
 
 // 페이지에 넣을 설정 (화면에 필요한 것만)
 const O = cfg.office;
-const client = { office: O, color: cfg.color, area: cfg.area, newsArea: cfg.newsArea, groups: cfg.groups.map(g => g.name), newsOnly: cfg.groups.map((g, i) => g.newsOnly ? i : -1).filter(i => i >= 0), title: cfg.title, site, shop: cfg.shop };
+// 빌라·단독 페이지는 받은 자료가 있을 때만 만들고 메뉴에 붙여요
+const houseFile = new URL('data/house.json', ROOT);
+const house = cfg.house.length && existsSync(houseFile) && JSON.parse(readFileSync(houseFile, 'utf8')).items.length ? cfg.house.map(r => short(r.name)).join('·') : '';
+const client = { office: O, color: cfg.color, area: cfg.area, newsArea: cfg.newsArea, groups: cfg.groups.map(g => g.name), newsOnly: cfg.groups.map((g, i) => g.newsOnly ? i : -1).filter(i => i >= 0), title: cfg.title, site, shop: cfg.shop, house };
 const inject = html => html.replace('/*CFG*/null', JSON.stringify(client).replace(/</g, '\\u003c'));
 const names = cfg.dealGroups.map(g => g.name).join('·'), newsNames = cfg.groups.map(g => g.name).join('·');
 const PAGES = {
@@ -42,12 +45,14 @@ const PAGES = {
   'card.html': { title: `${O.name}${O.ceo ? ` · ${O.ceo} 대표` : ''}`, desc: `오늘의 ${cfg.area} 신고가와 부동산 뉴스가 매일 새로 담기는 명함이에요. 눌러서 뒤집어 보세요.`, og: 'og-card.png' },
 };
 if (cfg.shop) PAGES['shop.html'] = { title: `${cfg.area} 상가 실거래가`, desc: `${O.name}에서 알려 드리는 ${names} 상가·사무실·건물 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };
+if (house) PAGES['house.html'] = { title: `${house} 빌라·연립·단독 실거래가`, desc: `${O.name}에서 알려 드리는 ${house} 빌라(연립·다세대)·단독·다가구 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };
 
 // 그림·자료 복사
 for (const f of readdirSync(ROOT)) if (/\.(png|jpe?g|webp|gif|svg|ico)$/i.test(f)) copy(f);
 copy('data/data.json', 'data.json');
 copy('data/news.json', 'news.json');
 if (cfg.shop) copy('data/shop.json', 'shop.json');
+if (house) copy('data/house.json', 'house.json');
 copy('data/h', 'h');
 copy('config.json');
 

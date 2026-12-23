@@ -211,3 +211,5 @@ console.log('목록', D.length, '건, 최신 거래일', new Date(latest * 864e5
 
 // 상가 실거래가 (config.json 에 "shop": true 일 때만)
 if (cfg.shop) { const { runShop } = await import('./shop.mjs'); await runShop(cfg, KEY); }
+// 빌라·단독 실거래가 (config.json 의 "house" 에 적은 지역만)
+if (cfg.house.length) { const { runHouse } = await import('./house.mjs'); await runHouse(cfg, KEY); }
