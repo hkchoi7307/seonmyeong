@@ -279,8 +279,10 @@ $('aSave').onclick=()=>{
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('연락처 파일을 열면 저장돼요');
 };
 // 보내기 (카톡 등)
+// 카톡은 한 번 본 주소의 미리보기를 기억해요. 그림이 바뀌면 보내는 주소(?v=)도 바뀌게 해서 항상 새 그림이 나오게 해요
+const ogV=(document.querySelector('meta[property="og:image"]')?.content.match(/-([0-9a-f]{10})\.png$/)||[])[1];
 $('aShare').onclick=async()=>{
-  const url=location.origin+location.pathname,text=`${OFFICE.name}${OFFICE.ceo?' '+OFFICE.ceo+' 대표':''} 명함이에요. 오늘의 ${AREA} 시세와 뉴스도 함께 보세요.`;
+  const url=location.origin+location.pathname+(ogV?'?v='+ogV:''),text=`${OFFICE.name}${OFFICE.ceo?' '+OFFICE.ceo+' 대표':''} 명함이에요. 오늘의 ${AREA} 시세와 뉴스도 함께 보세요.`;
   if(navigator.share){try{await navigator.share({title:OFFICE.name,text,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);toast('주소를 복사했어요. 카톡에 붙여 넣으세요')}catch(e){toast('주소: '+url)}
 };
