@@ -35,8 +35,12 @@ if (site && !site.endsWith('/')) site += '/';
 const O = cfg.office;
 // 빌라·단독 페이지는 받은 자료가 있을 때만 만들고 메뉴에 붙여요
 const houseFile = new URL('data/house.json', ROOT);
-const house = cfg.house.length && existsSync(houseFile) && JSON.parse(readFileSync(houseFile, 'utf8')).items.length ? cfg.house.map(r => short(r.name)).join('·') : '';
-const client = { office: O, color: cfg.color, area: cfg.area, newsArea: cfg.newsArea, groups: cfg.groups.map(g => g.name), newsOnly: cfg.groups.map((g, i) => g.newsOnly ? i : -1).filter(i => i >= 0), title: cfg.title, site, shop: cfg.shop, house };
+const houseItems = cfg.house.length && existsSync(houseFile) ? JSON.parse(readFileSync(houseFile, 'utf8')).items : [];
+const house = houseItems.length ? cfg.house.map(r => short(r.name)).join('·') : '';
+// 제목·메뉴에는 실제로 받은 종류만 적어요
+const has = k => houseItems.some(x => x[1] === k);
+const houseKinds = [has(0) && '빌라·연립', has(1) && (has(0) ? '단독' : '단독·다가구')].filter(Boolean).join('·');
+const client = { office: O, color: cfg.color, area: cfg.area, newsArea: cfg.newsArea, groups: cfg.groups.map(g => g.name), newsOnly: cfg.groups.map((g, i) => g.newsOnly ? i : -1).filter(i => i >= 0), title: cfg.title, site, shop: cfg.shop, house, houseKinds };
 const inject = html => html.replace('/*CFG*/null', JSON.stringify(client).replace(/</g, '\\u003c'));
 const names = cfg.dealGroups.map(g => g.name).join('·'), newsNames = cfg.groups.map(g => g.name).join('·');
 const PAGES = {
@@ -45,7 +49,7 @@ const PAGES = {
   'card.html': { title: `${O.name}${O.ceo ? ` · ${O.ceo} 대표` : ''}`, desc: `오늘의 ${cfg.area} 신고가와 부동산 뉴스가 매일 새로 담기는 명함이에요. 눌러서 뒤집어 보세요.`, og: 'og-card.png' },
 };
 if (cfg.shop) PAGES['shop.html'] = { title: `${cfg.area} 상가 실거래가`, desc: `${O.name}에서 알려 드리는 ${names} 상가·사무실·건물 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };
-if (house) PAGES['house.html'] = { title: `${house} 빌라·연립·단독 실거래가`, desc: `${O.name}에서 알려 드리는 ${house} 빌라(연립·다세대)·단독·다가구 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };
+if (house) PAGES['house.html'] = { title: `${house} ${houseKinds} 실거래가`, desc: `${O.name}에서 알려 드리는 ${house} ${houseKinds} 매매 실거래가. 매일 새벽 갱신.`, og: 'og.png' };
 
 // 그림·자료 복사
 for (const f of readdirSync(ROOT)) if (/\.(png|jpe?g|webp|gif|svg|ico)$/i.test(f)) copy(f);

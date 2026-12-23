@@ -62,6 +62,7 @@ footer p{margin:0 0 6px}
 .chart h3{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:700}
 .chart svg{display:block;width:100%;height:auto}
 .deal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+[hidden]{display:none!important}
 .deal b{font-size:17px;font-weight:700;word-break:keep-all}
 .deal .pr{text-align:right;font-size:19px;font-weight:800;color:var(--pink2);white-space:nowrap}
 .deal .meta{font-size:14px;color:var(--mute);line-height:1.6}
@@ -80,7 +81,7 @@ footer p{margin:0 0 6px}
     </div>
     <h1 id="h1"></h1>
     <div class="stats" id="stats"></div>
-    <p class="src">국토교통부 연립다세대·단독/다가구 매매 신고 자료 · 매일 새벽 갱신</p>
+    <p class="src">국토교통부 주택 매매 신고 자료 · 매일 새벽 갱신</p>
     <a class="call" id="call" href="#">시세 상담 <span id="callNo"></span></a><a class="link2" href="./">아파트</a><a class="link2" href="news.html">뉴스</a><a class="link2" href="card.html">명함</a>
   </div>
 </header>
@@ -114,13 +115,13 @@ const kindOf=x=>x[1]?2:/연립/.test(x[5])?1:0;
 const st={kind:-1,dong:'',per:365,sort:'d',q:'',shown:30};
 let D={items:[]};
 
-document.title=`${CFG.house} 빌라·연립·단독 실거래가`;$('h1').innerHTML=esc(CFG.house)+'<br>빌라·연립·단독 실거래가';
+document.title=`${CFG.house} ${CFG.houseKinds} 실거래가`;$('h1').innerHTML=esc(CFG.house)+`<br>${CFG.houseKinds} 실거래가`;
 $('oname').textContent=O.logo?'':O.name;
 if(O.logo){$('logo').innerHTML=`<img alt="${esc(O.name)} 로고" src="${esc(O.logo)}">`;document.querySelector('link[rel=icon]').href=O.logo}else $('logo').remove();
 const PH=(O.callMobile&&O.mobile)||O.phone||O.mobile||'';$('callNo').textContent=PH;if(PH)$('call').href='tel:'+PH.replace(/[^0-9]/g,'');else $('call').remove();
 $('office').textContent=[O.name,O.ceo&&'대표 '+O.ceo,O.regNo&&'등록번호 '+O.regNo,O.address,O.phone].filter(Boolean).join(' · ');
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
-$('shareTop').onclick=async()=>{const t=`${O.name} ${CFG.house} 빌라·연립·단독 실거래가`;try{if(navigator.share)await navigator.share({title:t,url:location.href});else{await navigator.clipboard.writeText(`${t} ${location.href}`);toast('링크를 복사했어요')}}catch(e){}};
+$('shareTop').onclick=async()=>{const t=`${O.name} ${CFG.house} ${CFG.houseKinds} 실거래가`;try{if(navigator.share)await navigator.share({title:t,url:location.href});else{await navigator.clipboard.writeText(`${t} ${location.href}`);toast('링크를 복사했어요')}}catch(e){}};
 
 const won=m=>{m=Math.round(m);const e=Math.floor(m/1e4),r=m%1e4;return e?(r?`${e}억 ${r.toLocaleString()}`:`${e}억`):`${r.toLocaleString()}만`};
 const PY=3.3058;
@@ -136,7 +137,7 @@ function pickList(){
 function stats(){
   const lim=now()-365,L=D.items.filter(x=>day(x[0])>lim&&!(x[11]&2)&&(!st.dong||x[2]===st.dong));
   const cell=k=>{const l=L.filter(x=>x[1]===k);return l.length?`${(med(l)/1e4).toFixed(1)}<span>억</span>`:'-'};
-  $('stats').innerHTML=[['최근 1년 거래',`${L.length}<span>건</span>`],['빌라·연립 중간',cell(0)],['단독 중간',cell(1)]].map(([l,v])=>`<div class="stat"><small>${l}</small><b>${v}</b></div>`).join('');
+  $('stats').innerHTML=[['최근 1년 거래',`${L.length}<span>건</span>`],['빌라·연립 중간',cell(0)],['단독 중간',cell(1)]].filter(c=>c[1]!=='-').map(([l,v])=>`<div class="stat"><small>${l}</small><b>${v}</b></div>`).join('');
 }
 function chart(L){
   // 월별 거래 건수 (막대)
@@ -181,6 +182,8 @@ $('q').oninput=e=>{st.q=e.target.value;st.shown=30;render()};
 
 fetch('house.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   D=d;$('asof').textContent='마지막 갱신 '+new Date(d.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+  // 자료가 있는 종류만 버튼으로 보여 줘요
+  const ks=new Set(D.items.map(kindOf));for(const b of $('kinds').children)b.hidden=+b.dataset.k>=0&&!ks.has(+b.dataset.k);if(ks.size<2)$('kinds').hidden=true;
   const n={};for(const x of D.items)n[x[2]]=(n[x[2]]||0)+1;
   $('dongs').innerHTML=['',...Object.keys(n).sort((a,b)=>n[b]-n[a])].map(d=>`<button type="button" class="chip" data-d="${esc(d)}">${esc(d||'모든 동')}</button>`).join('');
   render();
