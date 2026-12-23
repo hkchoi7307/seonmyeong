@@ -5,8 +5,11 @@ import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { baseDong, ROOT } from './config.mjs';
 
 const KINDS = [
-  { id: 'rh', label: '연립다세대 매매 실거래가 자료', api: process.env.RH_API || 'https://apis.data.go.kr/1613000/RTMSDataSvcRHTrade/getRTMSDataSvcRHTrade' },
-  { id: 'sh', label: '단독/다가구 매매 실거래가 자료', api: process.env.SH_API || 'https://apis.data.go.kr/1613000/RTMSDataSvcSHTrade/getRTMSDataSvcSHTrade' },
+  { id: 'rh', label: '연립다세대 매매 실거래가 자료', apis: process.env.RH_API ? [process.env.RH_API] : [ // 되는 주소를 자동으로 골라 써요
+    'https://apis.data.go.kr/1613000/RTMSDataSvcRHTrade2/getRTMSDataSvcRHTrade2',
+    'https://apis.data.go.kr/1613000/RTMSDataSvcRHTrade2/getRTMSDataSvcRHTrade',
+  ] },
+  { id: 'sh', label: '단독/다가구 매매 실거래가 자료', apis: [process.env.SH_API || 'https://apis.data.go.kr/1613000/RTMSDataSvcSHTrade/getRTMSDataSvcSHTrade'] },
 ];
 const MONTHS = 37;        // 약 3년
 const CACHE_AFTER = 12;   // 1년보다 오래된 달은 data/cache 에 보관 (해제 신고가 늦게 올라오는 것 대비)
@@ -21,9 +24,19 @@ function months() {
 }
 
 async function fetchMonth(KEY, kind, lawd, ym) {
+  for (;;) {
+    try { const r = await fetchMonth1(KEY, kind, lawd, ym); kind.ok = true; return r; }
+    catch (e) {
+      if (kind.ok || kind.apis.length < 2) throw e;
+      console.log(`${kind.apis[0].split('/').slice(4).join('/')} 는 안 돼서 다음 주소로 해 봐요. ${e.message}`);
+      kind.apis.shift();
+    }
+  }
+}
+async function fetchMonth1(KEY, kind, lawd, ym) {
   const items = [];
   for (let page = 1; page < 30; page++) {
-    const url = `${kind.api}?serviceKey=${encodeURIComponent(KEY)}&LAWD_CD=${lawd}&DEAL_YMD=${ym}&numOfRows=1000&pageNo=${page}`;
+    const url = `${kind.apis[0]}?serviceKey=${encodeURIComponent(KEY)}&LAWD_CD=${lawd}&DEAL_YMD=${ym}&numOfRows=1000&pageNo=${page}`;
     let xml = '', status = 0;
     for (let t = 0; t < 4; t++) {
       try { const r = await fetch(url); status = r.status; xml = await r.text(); if ((r.ok && xml.includes('<resultCode>')) || status === 401 || status === 403) break; } catch (e) { status = 0; xml = e.message; }
@@ -32,9 +45,11 @@ async function fetchMonth(KEY, kind, lawd, ym) {
     const code = tag(xml, 'resultCode') || tag(xml, 'returnReasonCode');
     if (code !== '000' && code !== '00') {
       const denied = code === '20' || code === '30' || status === 401 || status === 403;
-      throw new Error(`${lawd} ${ym}: ${denied ? `활용신청이 안 돼 있거나 아직 승인 전인 것 같아요 (응답 ${status} ${code})` : tag(xml, 'resultMsg') || tag(xml, 'returnAuthMsg') || `응답 ${status} ${xml.slice(0, 200)}`}`);
+      throw new Error(`${lawd} ${ym}: ${denied ? `인증키가 이 주소에서 거절됐어요. API 주소가 바뀌었는지, 활용신청이 승인됐는지 확인해 주세요 (응답 ${status} ${code})` : tag(xml, 'resultMsg') || tag(xml, 'returnAuthMsg') || `응답 ${status} ${xml.slice(0, 200)}`}`);
     }
-    for (const p of xml.split('<item>').slice(1)) {
+    const parts = xml.split('<item>').slice(1);
+    if (parts.length && !kind.shown) { kind.shown = true; console.log(`${kind.label} 항목:`, kind.apis[0].split('/').slice(4).join('/'), [...new Set([...parts[0].matchAll(/<([A-Za-z]+)[ />]/g)].map(m => m[1]))].join(', ')); }
+    for (const p of parts) {
       const villa = kind.id === 'rh';
       items.push({
         date: `${tag(p, 'dealYear')}-${pad(tag(p, 'dealMonth'))}-${pad(tag(p, 'dealDay'))}`,
