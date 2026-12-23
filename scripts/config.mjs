@@ -81,6 +81,8 @@ export function loadConfig() {
     map: raw.map || null,
     news: { queries: (n.queries || []).map(s).filter(Boolean), extra: (n.extra || []).map(s).filter(Boolean), general: (n.general || []).map(s).filter(Boolean) },
     siteUrl: s(raw.siteUrl),
+    // 명함 '최근 신고가'에 보여 줄 지역 순서 (groups 의 이름)
+    hotOrder: (raw.hotOrder || []).map(s).filter(Boolean),
     shop: raw.shop === true,
     // 빌라·단독 실거래가를 받을 지역 (regions 에 있는 코드만)
     house: regions.filter(r => (raw.house || []).map(s).includes(r.code)),
